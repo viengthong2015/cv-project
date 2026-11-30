@@ -1,0 +1,567 @@
+<!doctype html>
+<html lang="lo" data-lang="lo">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Multi-Video Face Search – Slides</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="stage">
+
+    <!-- ============================================================ 1. Title -->
+    <section class="slide s-title">
+      <div class="badges"></div>
+      <div class="box">
+        <span class="tag">1</span>
+        <h1><span class="en">Multi-Video Face Search System</span><span class="lo">ລະບົບຄົ້ນຫາໃບໜ້າໃນຫຼາຍວິດີໂອ</span>
+        </h1>
+        <p class="sub"><span class="en">Find one person in many videos with YuNet + SFace – and the 16 Computer Vision
+            lessons inside one app.</span><span class="lo">ຊອກຫາຄົນໜຶ່ງໃນຫຼາຍວິດີໂອດ້ວຍ YuNet + SFace – ພ້ອມ 16 ບົດຮຽນ
+            Computer Vision ໃນແອັບດຽວ.</span></p>
+      </div>
+      <!-- EDIT ME: put your name, teacher and presentation date here -->
+      <dl>
+        <div>
+          <dt><span class="en">Student</span><span class="lo">ນັກສຶກສາ</span></dt>
+          <dd><span class="en">1. Viengthong Chongwaxiong</span><span class="lo">1. ວຽງທອງ ຈົ່ງຫວາຊົ່ງ</span></dd>
+          <dd><span class="en">2. ຈິດຕະກອນ ທຳມະໂລງຊາດ</span><span class="lo">2. ຈິດຕະກອນ ທຳມະໂລງຊາດ</span></dd>
+          <dd><span class="en">3. ຈັນທະແສງ ດວງມາລາ</span><span class="lo">3. ຈັນທະແສງ ດວງມາລາ</span></dd>
+        </div>
+        <div>
+          <dt><span class="en">Course</span><span class="lo">ວິຊາ</span></dt>
+          <dd>Computer Vision</dd>
+        </div>
+        <div>
+          <dt><span class="en">Teacher</span><span class="lo">ອາຈານ</span></dt>
+          <dd><span class="en">Lathsamy Chidtavong</span><span class="lo">ປ.ອ. ລັດສະໝີ ຈິດຕະວົງ</span></dd>
+        </div>
+        <div>
+          <dt><span class="en">Date</span><span class="lo">ວັນທີ</span></dt>
+          <dd><span class="en">November 13<sup>th</sup> 2026</span><span class="lo">13 ພະຈິກ 2026</span></dd>
+        </div>
+      </dl>
+      <div class="foot"><span><span class="en">Computer Vision mini-project</span><span class="lo">ໂຄງການນ້ອຍວິຊາ
+            Computer Vision</span></span><span class="num"></span></div>
+    </section>
+
+    <!-- ============================================================ 2. Problem & objectives -->
+    <section class="slide">
+      <div class="badges" data-topics="15,16" data-star="15,16"></div>
+      <h2><span class="en">Problem &amp; objectives</span><span class="lo">ບັນຫາ ແລະ ຈຸດປະສົງ</span></h2>
+      <div class="cols cols-2" style="margin-top:44px">
+        <div>
+          <div class="h3"><span class="en">The problem</span><span class="lo">ບັນຫາ</span></div>
+          <ul class="list">
+            <li><span class="en">Finding one person in many videos by hand is slow.</span><span
+                class="lo">ການຊອກຫາຄົນໜຶ່ງໃນຫຼາຍວິດີໂອດ້ວຍຕາ ໃຊ້ເວລາດົນ.</span></li>
+            <li><span class="en">People miss short appearances and small faces.</span><span
+                class="lo">ຄົນມັກພາດການປາກົດສັ້ນໆ ແລະ ໃບໜ້ານ້ອຍ.</span></li>
+            <li><span class="en">The search must stay on this computer (privacy).</span><span
+                class="lo">ການຄົ້ນຫາຕ້ອງຢູ່ໃນຄອມພິວເຕີເຄື່ອງນີ້ (ຄວາມເປັນສ່ວນຕົວ).</span></li>
+          </ul>
+          <div class="note" style="margin-top:34px"><span class="en">Lessons applied: video processing (Topic 15) and
+              object detection &amp; recognition (Topic 16), helped by the image lessons 1–14.</span><span
+              class="lo">ບົດຮຽນທີ່ນຳໃຊ້: ການປະມວນຜົນວິດີໂອ (ບົດທີ 15) ແລະ ການກວດຫາ ແລະ ຈຳແນກວັດຖຸ (ບົດທີ 16),
+              ໂດຍມີບົດຮຽນຮູບພາບ 1–14 ຊ່ວຍ.</span></div>
+        </div>
+        <div>
+          <div class="h3"><span class="en">Objectives</span><span class="lo">ຈຸດປະສົງ</span></div>
+          <ol class="steps">
+            <li><span class="en">Detect all faces in a photo and pick the target.</span><span
+                class="lo">ກວດຫາທຸກໃບໜ້າໃນຮູບ ແລະ ເລືອກຄົນເປົ້າໝາຍ.</span></li>
+            <li><span class="en">Search several videos automatically.</span><span
+                class="lo">ຄົ້ນຫາໃນຫຼາຍວິດີໂອແບບອັດຕະໂນມັດ.</span></li>
+            <li><span class="en">Show video, time, snapshot and an adjustable match %.</span><span
+                class="lo">ສະແດງວິດີໂອ, ເວລາ, ພາບຖ່າຍ ແລະ % ຄວາມຄ້າຍຄືທີ່ປັບໄດ້.</span></li>
+            <li><span class="en">Cover all 16 course topics in a Lao + English app.</span><span class="lo">ນຳໃຊ້ 16
+                ບົດຮຽນ ໃນແອັບສອງພາສາ ລາວ + ອັງກິດ.</span></li>
+          </ol>
+        </div>
+      </div>
+      <div class="foot"><span>Multi-Video Face Search</span><span class="num"></span></div>
+    </section>
+
+    <!-- ============================================================ 3. Workflow -->
+    <section class="slide">
+      <div class="badges" data-topics="15,16" data-star="15,16"></div>
+      <h2><span class="en">System workflow</span><span class="lo">ຂັ້ນຕອນການເຮັດວຽກຂອງລະບົບ</span></h2>
+      <p class="lead"><span class="en">From one photo to a list of matches in every video.</span><span
+          class="lo">ຈາກຮູບດຽວ ໄປສູ່ລາຍການຜົນທີ່ພົບໃນທຸກວິດີໂອ.</span></p>
+      <div class="flow">
+        <div class="step">
+          <div class="card"><span class="tag">1</span>
+            <b><span class="en">Photo</span><span class="lo">ຮູບພາບ</span></b>
+            <p><span class="en">Upload a JPG/PNG with the person.</span><span class="lo">ອັບໂຫຼດ JPG/PNG
+                ທີ່ມີຄົນນັ້ນ.</span></p>
+            <div class="mini"><span>16</span></div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="card"><span class="tag">2</span>
+            <b><span class="en">Detect faces</span><span class="lo">ກວດຫາໃບໜ້າ</span></b>
+            <p><span class="en">YuNet: box + 5 landmarks.</span><span class="lo">YuNet: ກອບ + 5 ຈຸດສຳຄັນ.</span></p>
+            <div class="mini"><span class="star">★ 16</span><span class="star">★ 3</span><span class="star">★ 9</span>
+            </div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="card"><span class="tag">3</span>
+            <b><span class="en">Select target</span><span class="lo">ເລືອກເປົ້າໝາຍ</span></b>
+            <p><span class="en">SFace: aligned face → 128 numbers.</span><span class="lo">SFace: ໃບໜ້າຈັດແນວ → 128
+                ຕົວເລກ.</span></p>
+            <div class="mini"><span class="star">★ 16</span></div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="card"><span class="tag">4</span>
+            <b><span class="en">Videos</span><span class="lo">ວິດີໂອ</span></b>
+            <p><span class="en">Every N-th frame, resize, Gaussian, CLAHE on Y.</span><span class="lo">ທຸກໆ N ເຟຣມ,
+                ຫຍໍ້, Gaussian, CLAHE ໃນ Y.</span></p>
+            <div class="mini"><span class="star">★ 15</span><span class="star">★ 6</span><span class="star">★
+                5</span><span class="star">★ 11</span></div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="card"><span class="tag">5</span>
+            <b><span class="en">Match</span><span class="lo">ຈັບຄູ່</span></b>
+            <p><span class="en">Cosine similarity with the target → match %.</span><span class="lo">Cosine similarity
+                ກັບເປົ້າໝາຍ → % ຄວາມຄ້າຍຄື.</span></p>
+            <div class="mini"><span class="star">★ 16</span></div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="card"><span class="tag">6</span>
+            <b><span class="en">Results</span><span class="lo">ຜົນຮັບ</span></b>
+            <p><span class="en">Video, time, snapshot, score; grouped appearances.</span><span class="lo">ວິດີໂອ, ເວລາ,
+                ພາບຖ່າຍ, ຄະແນນ; ຈັດກຸ່ມການປາກົດ.</span></p>
+            <div class="mini"><span class="star">★ 15</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="under">
+        <div class="note"><span class="en">Numbers under each step = course topics used there. ★ = used in the real
+            search, not only in the Lab.</span><span class="lo">ຕົວເລກໃຕ້ແຕ່ລະຂັ້ນ = ບົດຮຽນທີ່ໃຊ້. ★ = ໃຊ້ໃນການຄົ້ນຫາແທ້
+            ບໍ່ແມ່ນສະເພາະໃນຫ້ອງທົດລອງ.</span></div>
+        <div class="note"><span class="en">Everything runs locally: no image, video or embedding leaves the
+            computer.</span><span class="lo">ທຸກຢ່າງເຮັດວຽກໃນເຄື່ອງ: ບໍ່ມີຮູບ, ວິດີໂອ ຫຼື embedding
+            ອອກຈາກຄອມພິວເຕີ.</span></div>
+      </div>
+      <div class="foot"><span>Multi-Video Face Search</span><span class="num"></span></div>
+    </section>
+
+    <!-- ============================================================ 4. Technologies & models -->
+    <section class="slide">
+      <div class="badges" data-topics="16" data-star="16"></div>
+      <h2><span class="en">Technologies &amp; models</span><span class="lo">ເຕັກໂນໂລຊີ ແລະ ແບບຈຳລອງ</span></h2>
+      <div class="tech">
+        <div><b>Python 3.10+</b>
+          <p><span class="en">All logic in core/, UI in pages/.</span><span class="lo">ຂັ້ນຕອນທັງໝົດຢູ່ core/, ໜ້າຈໍຢູ່
+              pages/.</span></p>
+        </div>
+        <div><b>OpenCV</b>
+          <p><span class="en">YuNet, SFace, filters, ORB, SIFT, video.</span><span class="lo">YuNet, SFace, ຕົວກັ່ນຕອງ,
+              ORB, SIFT, ວິດີໂອ.</span></p>
+        </div>
+        <div><b>Streamlit</b>
+          <p><span class="en">7 pages incl. video library + dashboard, Lao / English.</span><span class="lo">7 ໜ້າ
+              ລວມທັງຄັງວິດີໂອ ແລະ ແຜງສະຫຼຸບຜົນ, ລາວ / ອັງກິດ.</span></p>
+        </div>
+        <div><b>NumPy</b>
+          <p><span class="en">Images and embeddings as arrays.</span><span class="lo">ຮູບພາບ ແລະ embedding ເປັນ
+              array.</span></p>
+        </div>
+        <div><b>Pandas</b>
+          <p><span class="en">Results tables, CSV / JSON export.</span><span class="lo">ຕາຕະລາງຜົນ, ສົ່ງອອກ CSV /
+              JSON.</span></p>
+        </div>
+      </div>
+      <div class="models">
+        <div class="model">
+          <h3>YuNet</h3><span class="size">0.23 MB ONNX</span>
+          <ul>
+            <li><span class="en">Face detector: <span class="fn">cv2.FaceDetectorYN</span></span><span
+                class="lo">ຕົວກວດຫາໃບໜ້າ: <span class="fn">cv2.FaceDetectorYN</span></span></li>
+            <li><span class="en">Per face: box, confidence, 5 landmarks (eyes, nose, mouth corners)</span><span
+                class="lo">ແຕ່ລະໃບໜ້າ: ກອບ, ຄະແນນ, 5 ຈຸດສຳຄັນ (ຕາ, ດັງ, ມຸມປາກ)</span></li>
+            <li><span class="en">Small CNN – real time on a laptop CPU</span><span class="lo">CNN ນ້ອຍ – ໄວພໍໃນ CPU
+                ຂອງແລັບທັອບ</span></li>
+          </ul>
+        </div>
+        <div class="model">
+          <h3>SFace</h3><span class="size">38.7 MB ONNX</span>
+          <ul>
+            <li><span class="en">Face recognizer: <span class="fn">cv2.FaceRecognizerSF</span></span><span
+                class="lo">ຕົວຈຳແນກໃບໜ້າ: <span class="fn">cv2.FaceRecognizerSF</span></span></li>
+            <li><span class="en">Aligned 112×112 face → 128-number embedding</span><span class="lo">ໃບໜ້າຈັດແນວ 112×112
+                → embedding 128 ຕົວເລກ</span></li>
+            <li><span class="en">Compared with cosine similarity; recommended threshold 0.363</span><span
+                class="lo">ປຽບທຽບດ້ວຍ cosine similarity; ຄ່າເກນແນະນຳ 0.363</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="foot"><span><span class="en">Models: OpenCV Zoo (open licences)</span><span class="lo">ແບບຈຳລອງ:
+            OpenCV Zoo (ລິຂະສິດເປີດ)</span></span><span class="num"></span></div>
+    </section>
+
+    <!-- ============================================================ 5. Coverage map -->
+    <section class="slide">
+      <div class="badges" data-range="1"></div>
+      <h2><span class="en">Course topic coverage map</span><span class="lo">ແຜນທີ່ບົດຮຽນຂອງວິຊາ</span></h2>
+      <div class="map"></div>
+      <p class="legend"><span class="en">★ = used in the real face-search pipeline. Click a topic to jump to its
+          slide.</span><span class="lo">★ = ໃຊ້ໃນຂັ້ນຕອນຄົ້ນຫາໃບໜ້າແທ້. ກົດບົດຮຽນເພື່ອໄປທີ່ສະໄລ້ຂອງມັນ.</span></p>
+      <div class="foot"><span>Multi-Video Face Search</span><span class="num"></span></div>
+    </section>
+
+    <!-- ============================================================ 6. Image basics & color (1, 2, 3, 11) -->
+    <section class="slide">
+      <div class="badges" data-topics="1,2,3,11" data-star="2,3,11"></div>
+      <h2><span class="en">Image basics &amp; color</span><span class="lo">ພື້ນຖານຮູບພາບ ແລະ ສີ</span></h2>
+      <div class="lessons n4">
+        <div class="lesson">
+          <figure class="frame"><img src="images/v_bw.jpg" alt="Original and black-and-white result"></figure>
+          <h3><span class="tag">1</span><span class="en">Black-and-white</span><span class="lo">ຮູບຂາວດຳ</span></h3>
+          <p class="what"><span class="en">Every pixel becomes 0 or 255 by comparing with T.</span><span
+              class="lo">ທຸກພິກເຊວກາຍເປັນ 0 ຫຼື 255 ໂດຍທຽບກັບ T.</span></p>
+          <span class="formula">g = 255 if f &gt; T, else 0</span>
+          <p class="use"><b><span class="en">In the app:</span><span class="lo">ໃນແອັບ:</span></b> <span class="en">Lab
+              › Basics, threshold slider.</span><span class="lo">ຫ້ອງທົດລອງ › ພື້ນຖານ, ແຖບປັບ T.</span></p>
+        </div>
+        <div class="lesson">
+          <figure class="frame"><img src="images/v_gray.jpg" alt="Original and grayscale result"></figure>
+          <h3><span class="tag">2</span><span class="en">Grayscale ★</span><span class="lo">ສີເທົາ ★</span></h3>
+          <p class="what"><span class="en">One brightness value per pixel; green weighs most.</span><span
+              class="lo">ຄ່າຄວາມສະຫວ່າງດຽວຕໍ່ພິກເຊວ; ສີຂຽວມີນ້ຳໜັກຫຼາຍສຸດ.</span></p>
+          <span class="formula">Y = 0.299R + 0.587G + 0.114B</span>
+          <p class="use"><b><span class="en">In the app:</span><span class="lo">ໃນແອັບ:</span></b> <span
+              class="en">input for ORB/SIFT and template matching.</span><span class="lo">ຂໍ້ມູນເຂົ້າຂອງ ORB/SIFT ແລະ
+              template matching.</span></p>
+        </div>
+        <div class="lesson">
+          <figure class="frame"><img src="images/lab_hist.jpg" alt="Grayscale and RGB histograms"></figure>
+          <h3><span class="tag">3</span><span class="en">Histograms ★</span><span class="lo">ຮິສໂຕແກຣມ ★</span></h3>
+          <p class="what"><span class="en">Counts pixels per gray level (0–255).</span><span
+              class="lo">ນັບພິກເຊວໃນແຕ່ລະລະດັບສີເທົາ (0–255).</span></p>
+          <span class="formula">h(k) = #{ f(x,y) = k } · <span class="fn">cv2.calcHist</span></span>
+          <p class="use"><b><span class="en">In the app:</span><span class="lo">ໃນແອັບ:</span></b> <span class="en">face
+              histogram before / after CLAHE.</span><span class="lo">ຮິສໂຕແກຣມໃບໜ້າ ກ່ອນ / ຫຼັງ CLAHE.</span></p>
+        </div>
+        <div class="lesson">
+          <figure class="frame"><img src="images/lab_ycrcb.jpg" alt="Y, Cr and Cb channels"></figure>
+          <h3><span class="tag">11</span><span class="en">Color models ★</span><span class="lo">ແບບຈຳລອງສີ ★</span></h3>
+          <p class="what"><span class="en">RGB, HSV, YCrCb: YCrCb splits brightness Y from color.</span><span
+              class="lo">RGB, HSV, YCrCb: YCrCb ແຍກຄວາມສະຫວ່າງ Y ອອກຈາກສີ.</span></p>
+          <span class="formula"><span class="fn">cv2.cvtColor(img, COLOR_BGR2YCrCb)</span></span>
+          <p class="use"><b><span class="en">In the app:</span><span class="lo">ໃນແອັບ:</span></b> <span
+              class="en">CLAHE only on Y, so colors stay natural.</span><span class="lo">CLAHE ໃຊ້ສະເພາະ Y,
+              ສີຈຶ່ງເປັນທຳມະຊາດ.</span></p>
+        </div>
+      </div>
+      <div class="foot"><span><span class="en">Screenshots: CV Lab of the app (original | result)</span><span
+            class="lo">ພາບໜ້າຈໍ: ຫ້ອງທົດລອງ CV ຂອງແອັບ (ຕົ້ນສະບັບ | ຜົນຮັບ)</span></span><span class="num"></span></div>
+    </section>
+
+    <!-- ============================================================ 7. Enhancement (4–8) -->
+    <section class="slide">
+      <div class="badges" data-topics="4,5,6,7,8" data-star="5,6"></div>
+      <h2><span class="en">Image enhancement</span><span class="lo">ການປັບປຸງຮູບພາບ</span></h2>
+      <div class="lessons n5">
+        <div class="lesson">
+          <figure class="frame"><img src="images/v_otsu.jpg" alt="Otsu threshold"></figure>
+          <h3><span class="tag">4</span><span class="en">Thresholding</span><span class="lo">ຄ່າເກນ</span></h3>
+          <p class="what"><span class="en">Otsu picks the T that best separates two classes.</span><span class="lo">Otsu
+              ເລືອກ T ທີ່ແຍກສອງກຸ່ມໄດ້ດີທີ່ສຸດ.</span></p>
+          <span class="formula">σ<sub>b</sub>²(t) = ω<sub>0</sub>ω<sub>1</sub>(μ<sub>0</sub>−μ<sub>1</sub>)²</span>
+          <p class="use"><b><span class="en">App:</span><span class="lo">ແອັບ:</span></b> <span class="en">binary /
+              inverse / Otsu / adaptive (T = 110 here).</span><span class="lo">binary / ກັບກັນ / Otsu / adaptive (ນີ້ T
+              = 110).</span></p>
+        </div>
+        <div class="lesson">
+          <figure class="frame"><img src="images/v_clahe.jpg" alt="Global equalization vs CLAHE"></figure>
+          <h3><span class="tag">5</span><span class="en">Equalization ★</span><span class="lo">ປັບສົມດຸນ ★</span></h3>
+          <p class="what"><span class="en">Spreads gray levels; CLAHE works per tile.</span><span
+              class="lo">ກະຈາຍລະດັບສີເທົາ; CLAHE ເຮັດເປັນຊ່ອງໆ.</span></p>
+          <span class="formula">s<sub>k</sub> = (L−1) Σ<sub>j≤k</sub> p(r<sub>j</sub>)</span>
+          <p class="use"><b><span class="en">Pipeline:</span><span class="lo">ລະບົບ:</span></b> <span
+              class="en">optional CLAHE on Y for poor lighting.</span><span class="lo">ຕົວເລືອກ CLAHE ໃນ Y
+              ເມື່ອແສງບໍ່ດີ.</span></p>
+        </div>
+        <div class="lesson">
+          <figure class="frame"><img src="images/v_median.jpg" alt="Noisy input and filtered result"></figure>
+          <h3><span class="tag">6</span><span class="en">Filtering ★</span><span class="lo">ການກັ່ນຕອງ ★</span></h3>
+          <p class="what"><span class="en">Mean, Gaussian, median; here median removes salt-and-pepper.</span><span
+              class="lo">Mean, Gaussian, median; ນີ້ median ລຶບຈຸດເກືອ-ພິກໄທ.</span></p>
+          <span class="formula">G = e<sup>−(x²+y²)/2σ²</sup> / 2πσ²</span>
+          <p class="use"><b><span class="en">Pipeline:</span><span class="lo">ລະບົບ:</span></b> <span
+              class="en">optional 5×5 Gaussian denoise.</span><span class="lo">ຕົວເລືອກ Gaussian 5×5
+              ຫຼຸດສັນຍານລົບກວນ.</span></p>
+        </div>
+        <div class="lesson">
+          <figure class="frame"><img src="images/v_open.jpg" alt="Binary image and opening"></figure>
+          <h3><span class="tag">7</span><span class="en">Morphology</span><span class="lo">ຮູບຮ່າງ</span></h3>
+          <p class="what"><span class="en">Erode, dilate; opening removes small specks.</span><span class="lo">Erode,
+              dilate; opening ລຶບຈຸດນ້ອຍໆ.</span></p>
+          <span class="formula">A ∘ B = (A ⊖ B) ⊕ B</span>
+          <p class="use"><b><span class="en">App:</span><span class="lo">ແອັບ:</span></b> <span class="en">Lab, on the
+              Otsu binary image.</span><span class="lo">ຫ້ອງທົດລອງ, ເທິງຮູບ binary ຂອງ Otsu.</span></p>
+        </div>
+        <div class="lesson">
+          <figure class="frame"><img src="images/v_canny.jpg" alt="Canny edges"></figure>
+          <h3><span class="tag">8</span><span class="en">Edges</span><span class="lo">ຂອບ</span></h3>
+          <p class="what"><span class="en">Canny: gradient, thin edges, two thresholds.</span><span class="lo">Canny:
+              gradient, ຂອບບາງ, ສອງຄ່າເກນ.</span></p>
+          <span class="formula">G = √(G<sub>x</sub>² + G<sub>y</sub>²)</span>
+          <p class="use"><b><span class="en">App:</span><span class="lo">ແອັບ:</span></b> <span class="en">Sobel x/y,
+              Laplacian, Canny; Lab + Video tab.</span><span class="lo">Sobel x/y, Laplacian, Canny; ຫ້ອງທົດລອງ +
+              ວິດີໂອ.</span></p>
+        </div>
+      </div>
+      <div class="foot"><span><span class="en">Screenshots: CV Lab › Enhancement, Morphology &amp; Edges</span><span
+            class="lo">ພາບໜ້າຈໍ: ຫ້ອງທົດລອງ › ການປັບປຸງ, ຮູບຮ່າງ ແລະ ຂອບ</span></span><span class="num"></span></div>
+    </section>
+
+    <!-- ============================================================ 8. Features & matching (9, 10, 12, 13, 14) -->
+    <section class="slide">
+      <div class="badges" data-topics="9,10,12,13,14" data-star="9"></div>
+      <h2><span class="en">Features &amp; matching</span><span class="lo">ຈຸດເດັ່ນ ແລະ ການຈັບຄູ່</span></h2>
+      <div class="lessons n5">
+        <div class="lesson">
+          <figure class="frame"><img src="images/v_template.jpg" alt="Template matching"></figure>
+          <h3><span class="tag">9</span><span class="en">Template ★</span><span class="lo">ແມ່ແບບ ★</span></h3>
+          <p class="what"><span class="en">Slide a template; the best score gives the location.</span><span
+              class="lo">ເລື່ອນແມ່ແບບ; ຄະແນນດີສຸດບອກຕຳແໜ່ງ.</span></p>
+          <span class="formula"><span class="fn">cv2.matchTemplate</span></span>
+          <p class="use"><b><span class="en">Pipeline:</span><span class="lo">ລະບົບ:</span></b> <span class="en">finds
+              the chosen face crop in the reference photo.</span><span class="lo">ຊອກຫາໃບໜ້າທີ່ເລືອກ
+              ໃນຮູບອ້າງອີງ.</span></p>
+        </div>
+        <div class="lesson">
+          <figure class="frame"><img src="images/v_keypoints.jpg" alt="ORB keypoints"></figure>
+          <h3><span class="tag">10</span>ORB &amp; SIFT</h3>
+          <p class="what"><span class="en">ORB: binary, fast. SIFT: 128 numbers, robust.</span><span class="lo">ORB:
+              binary, ໄວ. SIFT: 128 ຕົວເລກ, ທົນທານ.</span></p>
+          <span class="formula">D = (G<sub>kσ</sub> − G<sub>σ</sub>) * I</span>
+          <p class="use"><b><span class="en">App:</span><span class="lo">ແອັບ:</span></b> <span class="en">keypoints,
+              count and time for both.</span><span class="lo">ຈຸດສຳຄັນ, ຈຳນວນ ແລະ ເວລາ ຂອງທັງສອງ.</span></p>
+        </div>
+        <div class="lesson">
+          <figure class="frame"><img src="images/v_harris.jpg" alt="Harris corners"></figure>
+          <h3><span class="tag">12</span><span class="en">Corners</span><span class="lo">ມຸມ</span></h3>
+          <p class="what"><span class="en">Harris: R is large where the window changes in all directions.</span><span
+              class="lo">Harris: R ສູງບ່ອນທີ່ໜ້າຕ່າງປ່ຽນທຸກທິດ.</span></p>
+          <span class="formula">R = det M − k (trace M)²</span>
+          <p class="use"><b><span class="en">App:</span><span class="lo">ແອັບ:</span></b> <span class="en">Harris and
+              Shi-Tomasi with sliders.</span><span class="lo">Harris ແລະ Shi-Tomasi ພ້ອມແຖບປັບຄ່າ.</span></p>
+        </div>
+        <div class="lesson">
+          <figure class="frame"><img src="images/lab_invariance.jpg" alt="Good matches vs rotation and scale"></figure>
+          <h3><span class="tag">13</span><span class="en">Invariance</span><span class="lo">ບໍ່ປ່ຽນແປງ</span></h3>
+          <p class="what"><span class="en">Good matches that survive rotation (left) and scale (right).</span><span
+              class="lo">ຄູ່ທີ່ດີທີ່ຍັງເຫຼືອ ເມື່ອໝຸນ (ຊ້າຍ) ແລະ ປ່ຽນຂະໜາດ (ຂວາ).</span></p>
+          <span class="formula"><span class="en">ORB vs SIFT, 0–180°, 0.5–2×</span><span class="lo">ORB ທຽບ SIFT,
+              0–180°, 0.5–2×</span></span>
+          <p class="use"><b><span class="en">App:</span><span class="lo">ແອັບ:</span></b> <span class="en">rotate /
+              scale sliders + chart.</span><span class="lo">ແຖບໝຸນ / ຂະໜາດ + ກຣາຟ.</span></p>
+        </div>
+        <div class="lesson">
+          <figure class="frame"><img src="images/lab_match_sift.jpg" alt="SIFT matches between two images"></figure>
+          <h3><span class="tag">14</span><span class="en">Matching</span><span class="lo">ການຈັບຄູ່</span></h3>
+          <p class="what"><span class="en">BFMatcher, 2 nearest; keep if d₁ is clearly smaller.</span><span
+              class="lo">BFMatcher, 2 ຕົວໃກ້ສຸດ; ເກັບຖ້າ d₁ ນ້ອຍກວ່າຊັດເຈນ.</span></p>
+          <span class="formula">d<sub>1</sub> &lt; 0.75 · d<sub>2</sub></span>
+          <p class="use"><b><span class="en">App:</span><span class="lo">ແອັບ:</span></b> <span class="en">ORB vs SIFT,
+              matches drawn between images.</span><span class="lo">ORB ທຽບ SIFT, ແຕ້ມເສັ້ນຈັບຄູ່ລະຫວ່າງຮູບ.</span></p>
+        </div>
+      </div>
+      <div class="foot"><span><span class="en">Not used for faces: face recognition is done by SFace.</span><span
+            class="lo">ບໍ່ໄດ້ໃຊ້ກັບໃບໜ້າ: ການຈຳແນກໃບໜ້າໃຊ້ SFace.</span></span><span class="num"></span></div>
+    </section>
+
+    <!-- ============================================================ 9. Video & face recognition -->
+    <section class="slide">
+      <div class="badges" data-topics="15,16" data-star="15,16" data-extra="2,5,6,11"></div>
+      <h2><span class="en">Video &amp; face recognition</span><span class="lo">ວິດີໂອ ແລະ ການຈຳແນກໃບໜ້າ</span></h2>
+      <div class="cols" style="grid-template-columns: 1.05fr 1fr; margin-top:26px; gap:36px">
+        <ol class="pipe">
+          <li><span class="tag">15</span>
+            <div><span class="en">Read every N-th frame with <span class="fn">cv2.VideoCapture</span>; time of a
+                frame:</span><span class="lo">ອ່ານທຸກໆ N ເຟຣມດ້ວຍ <span class="fn">cv2.VideoCapture</span>;
+                ເວລາຂອງເຟຣມ:</span><br><span class="formula">t = n / FPS</span></div>
+          </li>
+          <li><span class="tag">6</span>
+            <div><span class="en">Preprocess: resize, Gaussian denoise (6), CLAHE on Y of YCrCb (5, 11).</span><span
+                class="lo">ກຽມຮູບ: ຫຍໍ້, Gaussian (6), CLAHE ໃນ Y ຂອງ YCrCb (5, 11).</span></div>
+          </li>
+          <li><span class="tag">16</span>
+            <div><span class="en">YuNet finds faces; SFace aligns them and returns 128 numbers.</span><span
+                class="lo">YuNet ຊອກໃບໜ້າ; SFace ຈັດແນວ ແລະ ໃຫ້ 128 ຕົວເລກ.</span></div>
+          </li>
+          <li><span class="tag">16</span>
+            <div><span class="en">Compare with the target:</span><span class="lo">ປຽບທຽບກັບເປົ້າໝາຍ:</span><br>
+              <span class="formula">cos θ = <span class="frac"><span>a · b</span><span>‖a‖ ‖b‖</span></span>, &nbsp;
+                match % = clip(100 · cos θ, 0, 100)</span>
+            </div>
+          </li>
+          <li><span class="tag">%</span>
+            <div><span class="en">Adjustable match %:</span><span class="lo">% ຄວາມຄ້າຍຄືທີ່ປັບໄດ້:</span>
+              <div class="thr"><span class="chip ok"><span class="en">≥ 36% Accepted</span><span class="lo">≥ 36%
+                    ຍອມຮັບ</span></span><span class="chip rev"><span class="en">28–36% Needs review</span><span
+                    class="lo">28–36% ຕ້ອງກວດສອບ</span></span><span class="chip no"><span class="en">&lt; 28%
+                    Rejected</span><span class="lo">&lt; 28% ປະຕິເສດ</span></span></div>
+              <small style="font-size:17px;color:var(--muted)"><span class="en">A similarity score, not a probability.
+                  36% ≈ SFace threshold 0.363.</span><span class="lo">ເປັນຄະແນນຄວາມຄ້າຍຄື ບໍ່ແມ່ນຄວາມເປັນໄປໄດ້. 36% ≈
+                  ຄ່າເກນ 0.363 ຂອງ SFace.</span></small>
+            </div>
+          </li>
+        </ol>
+        <div style="display:grid; grid-template-rows: 1fr auto; gap:14px">
+          <figure class="frame" style="height:470px"><img src="images/ref_faces_lo.jpg"
+              alt="Reference face page with a numbered face box"></figure>
+          <figure class="frame" style="height:190px"><img src="images/res_histogram_en.jpg"
+              alt="Histogram of all match percentages with the two thresholds"></figure>
+        </div>
+      </div>
+      <div class="foot"><span><span class="en">Earlier lessons in the pipeline: 2 grayscale · 5 CLAHE · 6 Gaussian · 11
+            YCrCb</span><span class="lo">ບົດຮຽນກ່ອນໜ້າໃນລະບົບ: 2 ສີເທົາ · 5 CLAHE · 6 Gaussian · 11
+            YCrCb</span></span><span class="num"></span></div>
+    </section>
+
+    <!-- ============================================================ 10. Demo & results -->
+    <section class="slide">
+      <div class="badges" data-topics="15,16" data-star="15,16"></div>
+      <h2><span class="en">Demo &amp; results</span><span class="lo">ສາທິດ ແລະ ຜົນຮັບ</span></h2>
+      <div class="cols" style="grid-template-columns: 1fr 1fr 0.95fr; gap:26px; margin-top:26px">
+        <figure>
+          <div class="frame" style="height:350px"><img src="images/app_home_lo.jpg" alt="Home page in Lao"></div>
+          <figcaption><span class="en">Home page in Lao</span><span class="lo">ໜ້າຫຼັກ ພາສາລາວ</span></figcaption>
+        </figure>
+        <figure>
+          <div class="frame" style="height:350px"><img src="images/results_top_en.jpg" alt="Results page in English">
+          </div>
+          <figcaption><span class="en">Results page in English</span><span class="lo">ໜ້າຜົນຮັບ ພາສາອັງກິດ</span>
+          </figcaption>
+        </figure>
+        <figure>
+          <div class="frame" style="height:350px"><img src="images/res_detail_en.jpg"
+              alt="Selected result: full frame and video from that time"></div>
+          <figcaption><span class="en">Selected result: frame + video at that time</span><span class="lo">ຜົນທີ່ເລືອກ:
+              ເຟຣມ + ວິດີໂອຈາກເວລານັ້ນ</span></figcaption>
+        </figure>
+      </div>
+      <div class="cols cols-2" style="margin-top:18px; gap:26px">
+        <div class="result-box">
+          <div class="h3" style="font-size:24px;margin-bottom:6px"><span class="en">Measured speed (developer smoke
+              test)</span><span class="lo">ຄວາມໄວທີ່ວັດໄດ້ (ທົດສອບເບື້ອງຕົ້ນ)</span></div>
+          <table>
+            <tr>
+              <th><span class="en">Input</span><span class="lo">ຂໍ້ມູນ</span></th>
+              <th><span class="en">Frames / faces</span><span class="lo">ເຟຣມ / ໃບໜ້າ</span></th>
+              <th><span class="en">Time</span><span class="lo">ເວລາ</span></th>
+            </tr>
+            <tr>
+              <td><span class="en">3 clips, 27 s, N = 5, 640 px</span><span class="lo">3 ຄລິບ, 27 ວິ, N = 5, 640
+                  px</span></td>
+              <td>165 / 58–60</td>
+              <td><span class="en">5.9–9.1 s per min of video</span><span class="lo">5.9–9.1 ວິ ຕໍ່ວິດີໂອ 1 ນາທີ</span>
+              </td>
+            </tr>
+          </table>
+          <p style="font-size:15px;color:var(--muted);margin-top:6px"><span class="en">Laptop CPU only; two runs (OpenCV
+              5.1 and 4.13).</span><span class="lo">CPU ຂອງແລັບທັອບ; ສອງຮອບ (OpenCV 5.1 ແລະ 4.13).</span></p>
+        </div>
+        <div class="result-box">
+          <div class="h3" style="font-size:24px;margin-bottom:6px">Precision · Recall · F1</div>
+          <p style="font-size:19px">P = TP / (TP + FP) &nbsp; R = TP / (TP + FN) &nbsp; F1 = 2PR / (P + R)</p>
+          <div class="placeholder"><span class="en">Results will be added after testing (5 test cases in TESTING.md, at
+              30 / 36 / 45%).</span><span class="lo">ຈະເພີ່ມຜົນຫຼັງຈາກການທົດສອບ (5 ກໍລະນີໃນ TESTING.md, ທີ່ 30 / 36 /
+              45%).</span></div>
+        </div>
+      </div>
+      <div class="foot"><span><span class="en">All numbers on this slide were measured; nothing is
+            estimated.</span><span class="lo">ທຸກຕົວເລກໃນສະໄລ້ນີ້ແມ່ນວັດໄດ້ຈິງ; ບໍ່ມີການຄາດຄະເນ.</span></span><span
+          class="num"></span></div>
+    </section>
+
+    <!-- ============================================================ 11. Limitations & future work -->
+    <section class="slide">
+      <div class="badges"></div>
+      <h2><span class="en">Limitations &amp; future work</span><span class="lo">ຂໍ້ຈຳກັດ ແລະ ວຽກໃນອະນາຄົດ</span></h2>
+      <div class="cols cols-3" style="margin-top:40px">
+        <div>
+          <div class="h3"><span class="en">Limitations</span><span class="lo">ຂໍ້ຈຳກັດ</span></div>
+          <ul class="list small">
+            <li><span class="en">Dark scenes: fewer faces found (CLAHE helps a little).</span><span class="lo">ບ່ອນມືດ:
+                ພົບໃບໜ້າໜ້ອຍລົງ (CLAHE ຊ່ວຍໄດ້ບາງສ່ວນ).</span></li>
+            <li><span class="en">Side views and turned heads lower the score.</span><span class="lo">ໃບໜ້າຂ້າງ ແລະ
+                ຫັນໜ້າ ເຮັດໃຫ້ຄະແນນຕ່ຳລົງ.</span></li>
+            <li><span class="en">Small faces (under ~30 px) give unreliable scores.</span><span class="lo">ໃບໜ້ານ້ອຍ
+                (ຕ່ຳກວ່າ ~30 px) ໃຫ້ຄະແນນບໍ່ໜ້າເຊື່ອຖື.</span></li>
+            <li><span class="en">CPU only: long videos take time.</span><span class="lo">ໃຊ້ CPU ເທົ່ານັ້ນ:
+                ວິດີໂອຍາວໃຊ້ເວລາ.</span></li>
+          </ul>
+        </div>
+        <div>
+          <div class="h3"><span class="en">Privacy measures</span><span class="lo">ມາດຕະການຄວາມເປັນສ່ວນຕົວ</span></div>
+          <ul class="list small">
+            <li><span class="en">Runs locally; slides server bound to 127.0.0.1.</span><span class="lo">ເຮັດວຽກໃນເຄື່ອງ;
+                ເຊີເວີສະໄລ້ຢູ່ 127.0.0.1.</span></li>
+            <li><span class="en">Embedding kept only in the session.</span><span class="lo">Embedding
+                ເກັບໄວ້ສະເພາະໃນການໃຊ້ງານຄັ້ງນັ້ນ.</span></li>
+            <li><span class="en">One button deletes uploads, results, embeddings.</span><span class="lo">ປຸ່ມດຽວລຶບໄຟລ໌,
+                ຜົນ ແລະ embedding.</span></li>
+            <li><span class="en">Only authorised videos and consenting people.</span><span
+                class="lo">ໃຊ້ສະເພາະວິດີໂອທີ່ອະນຸຍາດ ແລະ ຄົນທີ່ຍິນຍອມ.</span></li>
+          </ul>
+        </div>
+        <div>
+          <div class="h3"><span class="en">Future work</span><span class="lo">ວຽກໃນອະນາຄົດ</span></div>
+          <ul class="list small">
+            <li><span class="en">Several reference photos per person.</span><span
+                class="lo">ໃຊ້ຫຼາຍຮູບອ້າງອີງຕໍ່ຄົນ.</span></li>
+            <li><span class="en">Track faces between frames to skip work.</span><span class="lo">ຕິດຕາມໃບໜ້າລະຫວ່າງເຟຣມ
+                ເພື່ອປະຫຍັດເວລາ.</span></li>
+            <li><span class="en">GPU or batch inference for long videos.</span><span class="lo">ໃຊ້ GPU ຫຼື
+                ປະມວນຜົນເປັນຊຸດ ສຳລັບວິດີໂອຍາວ.</span></li>
+            <li><span class="en">Export short clips around each appearance.</span><span
+                class="lo">ສົ່ງອອກຄລິບສັ້ນອ້ອມແຕ່ລະການປາກົດ.</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="foot"><span>Multi-Video Face Search</span><span class="num"></span></div>
+    </section>
+
+    <!-- ============================================================ 12. Conclusion & Q&A -->
+    <section class="slide">
+      <div class="badges" data-range="1"></div>
+      <h2><span class="en">Conclusion</span><span class="lo">ສະຫຼຸບ</span></h2>
+      <ul class="list" style="margin-top:36px; max-width:1060px">
+        <li><span class="en">A working, local face search over many videos, in Lao and English.</span><span
+            class="lo">ລະບົບຄົ້ນຫາໃບໜ້າໃນຫຼາຍວິດີໂອ ທີ່ເຮັດວຽກໄດ້ຈິງໃນເຄື່ອງ, ພາສາລາວ ແລະ ອັງກິດ.</span></li>
+        <li><span class="en">Classic lessons (1–14) prepare and explain images; deep models (16) recognise
+            faces.</span><span class="lo">ບົດຮຽນພື້ນຖານ (1–14) ກຽມ ແລະ ອະທິບາຍຮູບ; ແບບຈຳລອງ deep learning (16)
+            ຈຳແນກໃບໜ້າ.</span></li>
+        <li><span class="en"><b>What I learned:</b> each course topic is a building block – grayscale, histograms,
+            filtering and color models directly improve detection and recognition in video.</span><span
+            class="lo"><b>ສິ່ງທີ່ໄດ້ຮຽນຮູ້:</b> ແຕ່ລະບົດຮຽນຂອງວິຊາແມ່ນສ່ວນປະກອບ – ສີເທົາ, ຮິສໂຕແກຣມ, ການກັ່ນຕອງ ແລະ
+            ແບບຈຳລອງສີ ຊ່ວຍການກວດຫາ ແລະ ຈຳແນກໃນວິດີໂອໂດຍກົງ.</span></li>
+      </ul>
+      <div class="allbadges"></div>
+      <div class="qa"><span class="en">Thank you<br>Questions?</span><span class="lo">ຂອບໃຈ<br>ມີຄຳຖາມບໍ?</span></div>
+      <div class="foot"><span>Multi-Video Face Search</span><span class="num"></span></div>
+    </section>
+
+  </div>
+
+  <div class="controls" aria-label="Slide controls">
+    <button type="button" data-act="prev" aria-label="Previous slide">◀</button>
+    <button type="button" data-act="next" aria-label="Next slide">▶</button>
+    <button type="button" data-act="lang" aria-label="Switch language (L)">ລາວ / EN</button>
+    <button type="button" data-act="full" aria-label="Fullscreen (F)">⛶</button>
+  </div>
+  <script src="script.js"></script>
+</body>
+
+</html>

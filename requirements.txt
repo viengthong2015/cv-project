@@ -1,0 +1,9 @@
+# Multi-Video Face Search System - Python 3.10+
+# Tested on Windows 11 (CPU only) with: Python 3.13 + opencv-contrib-python 5.1 + streamlit 1.67 + pandas 3.1,
+#                                    and Python 3.13 + opencv-python 4.13 + streamlit 1.57 + pandas 2.3
+opencv-contrib-python-headless>=4.8   # YuNet, SFace, ORB, SIFT. "headless" = no GUI windows, no libGL needed
+                                      # (the normal opencv package fails to import on Streamlit Cloud)
+numpy>=1.24
+streamlit>=1.57            # st.menu_button (⋮ menus), st.dialog, horizontal containers
+pandas>=2.0
+pytest>=7.0                  # only needed to run the unit tests in tests/

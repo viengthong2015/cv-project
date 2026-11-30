@@ -1,0 +1,30 @@
+# Streamlit settings for the Multi-Video Face Search app
+[server]
+maxUploadSize = 200          # MB per file (videos); images are limited to 20 MB in the app
+address = "localhost"        # only this computer can open the app
+runOnSave = false
+
+[browser]
+gatherUsageStats = false     # privacy: send nothing to Streamlit
+
+[client]
+toolbarMode = "minimal"
+
+[theme]
+base = "light"
+primaryColor = "#3B4FA8"            # indigo
+backgroundColor = "#F6F7FB"         # cool paper
+secondaryBackgroundColor = "#E9ECF5"
+textColor = "#1B2033"
+font = "'Source Sans', 'Noto Sans Lao', sans-serif"
+headingFont = "Bahnschrift, 'Source Sans', 'Noto Sans Lao', sans-serif"
+borderColor = "#D5DAE8"
+showWidgetBorder = true
+baseRadius = "0.5rem"
+
+[theme.sidebar]
+backgroundColor = "#23305E"         # deep indigo (Lao indigo-dyed cloth)
+secondaryBackgroundColor = "#2E3D73"
+textColor = "#F2F4FA"
+primaryColor = "#E2B85A"            # silk gold
+borderColor = "#3A4A85"
