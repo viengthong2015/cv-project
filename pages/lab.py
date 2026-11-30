@@ -65,7 +65,7 @@ def render_template(img: np.ndarray, prefix: str) -> None:
     left, right = st.columns([1, 3], gap="large")
     with left:
         method = st.selectbox(t("lab.method"), list(feat.TEMPLATE_METHODS), key=prefix + "m")
-        own = st.file_uploader(t("lab.tpl.upload"), type=["jpg", "jpeg", "png"], key=prefix + "up")
+        own = st.file_uploader(t("lab.tpl.upload"), type=storage.IMAGE_TYPES, key=prefix + "up")
         tpl = None
         if own is not None:
             tpl = ui.read_uploaded_image(own)
@@ -123,7 +123,7 @@ def render_matching(img: np.ndarray, prefix: str) -> None:
     ui.topic_badges([10, 13, 14])
     left, right = st.columns([1, 3], gap="large")
     with left:
-        second = st.file_uploader(t("lab.match.second"), type=["jpg", "jpeg", "png"], key=prefix + "up",
+        second = st.file_uploader(t("lab.match.second"), type=storage.IMAGE_TYPES, key=prefix + "up",
                                   help=t("lab.match.second_help"))
         angle = st.slider(t("lab.match.rotate"), -180, 180, 30, step=5, key=prefix + "a")
         scale = st.slider(t("lab.match.scale"), 0.5, 2.0, 0.8, step=0.05, key=prefix + "s")
@@ -207,7 +207,7 @@ def render_video_tab() -> None:
 
 
 # ---------------------------------------------------------------- page
-uploaded = st.file_uploader(t("lab.upload"), type=["jpg", "jpeg", "png"], key=f"lab_upload_{ss.uploader_gen}",
+uploaded = st.file_uploader(t("lab.upload"), type=storage.IMAGE_TYPES, key=f"lab_upload_{ss.uploader_gen}",
                             help=t("lab.upload_help"))
 image = ui.read_uploaded_image(uploaded)
 if image is not None:

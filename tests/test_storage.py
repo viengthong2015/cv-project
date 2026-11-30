@@ -40,6 +40,27 @@ def test_save_upload_writes_file(tmp_path: Path):
     assert p.name == "clip_one.mp4" and p.read_bytes() == b"data"
 
 
+@pytest.mark.parametrize("name", ["a.jpg", "a.JPEG", "a.jfif", "a.png", "a.webp", "a.BMP"])
+def test_save_upload_accepts_every_image_type(tmp_path: Path, name):
+    p = storage.save_upload(b"img", name, tmp_path, allowed=storage.IMAGE_EXTS, max_mb=1)
+    assert p.suffix == Path(name).suffix.lower()
+
+
+def test_image_types_match_image_exts():
+    """The st.file_uploader list and the server-side check must allow the same types."""
+    assert ["." + e for e in storage.IMAGE_TYPES] == list(storage.IMAGE_EXTS)
+
+
+@pytest.mark.parametrize("ext", [".webp", ".bmp", ".jpg"])
+def test_opencv_decodes_every_image_type(ext):
+    import cv2
+    import numpy as np
+
+    img = np.full((20, 30, 3), 128, np.uint8)
+    ok, buf = cv2.imencode(ext, img)
+    assert ok and cv2.imdecode(buf, cv2.IMREAD_COLOR).shape == (20, 30, 3)
+
+
 def test_results_roundtrip_and_utf8_sig_csv(tmp_path: Path):
     matches = pd.DataFrame({"video": ["a.mp4"], "score_pct": [40.0], "review": [""]})
     dets = pd.DataFrame({"video": ["a.mp4"], "score_pct": [40.0]})

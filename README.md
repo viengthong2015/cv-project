@@ -225,7 +225,7 @@ Everything is stored in files under `data/`, so it survives closing and restarti
 |---|---|---|
 | Videos | `data/uploads/videos/<file>` | the uploaded MP4/AVI file (safe file name) |
 | Video database | `data/uploads/videos/videos.json` | JSON: name, recording date, optional start time, Unit ID, latitude/longitude, original file name, size, upload time |
-| Registered faces | `data/faces/faces.json`, `data/faces/photos/`, `data/faces/crops/` | JSON (Face ID, name, location, box, 128-number embedding, date) + JPG/PNG |
+| Registered faces | `data/faces/faces.json`, `data/faces/photos/`, `data/faces/crops/` | JSON (Face ID, name, location, box, 128-number embedding, date) + JPG/PNG/WEBP/BMP |
 | Last search | `data/results/matches.csv/.json`, `detections.csv`, `summary.json` | CSV (UTF-8 with BOM) / JSON |
 | Snapshots of matches | `data/snapshots/<video>/` | JPG |
 

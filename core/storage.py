@@ -19,7 +19,10 @@ UPLOAD_VIDEO_DIR = DATA_DIR / "uploads" / "videos"
 SNAPSHOT_DIR = DATA_DIR / "snapshots"
 RESULTS_DIR = DATA_DIR / "results"
 
-IMAGE_EXTS = (".jpg", ".jpeg", ".png")
+# Image files OpenCV can decode (.jfif is a JPEG with another name). IMAGE_TYPES is the same list for
+# st.file_uploader(type=...), so the upload widget and the server-side check always agree.
+IMAGE_EXTS = (".jpg", ".jpeg", ".jfif", ".png", ".webp", ".bmp")
+IMAGE_TYPES = [e.lstrip(".") for e in IMAGE_EXTS]
 VIDEO_EXTS = (".mp4", ".avi")
 MAX_IMAGE_MB = 20
 MAX_VIDEO_MB = 200

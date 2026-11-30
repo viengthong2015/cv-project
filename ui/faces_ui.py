@@ -11,6 +11,7 @@ from core import face_registry as reg
 from core import faces as fc
 from core import features as feat
 from core import image_ops as ops
+from core import storage
 from i18n import t
 from ui import common as ui
 
@@ -22,7 +23,7 @@ def photo_face_picker(key: str) -> dict | None:
     Returns {img, faces, idx, row, name, data, file_key} for the chosen face, or None.
     """
     ss = st.session_state
-    up = st.file_uploader(t("ref.upload"), type=["jpg", "jpeg", "png"],
+    up = st.file_uploader(t("ref.upload"), type=storage.IMAGE_TYPES,
                           key=f"{key}_up_{ss.get(f'{key}_gen', 0)}_{ss.uploader_gen}", help=t("ref.upload_help"))
     img = ui.read_uploaded_image(up)
     if img is None:
