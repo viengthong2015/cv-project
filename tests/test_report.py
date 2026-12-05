@@ -142,3 +142,14 @@ def test_sightings_carry_ref_no_of_best_row():
 def test_sightings_without_ref_no_column():
     s = report.sightings(TRACK_MATCHES, TRACK_META, accept_pct=36, possible_pct=28)
     assert "ref_no" in s.columns and s["ref_no"].isna().all()
+
+
+def test_sightings_prefer_the_time_printed_in_the_video():
+    m = TRACK_MATCHES.copy()
+    m["stamp_time"] = ""
+    m.loc[m["video"] == "a.mp4", "stamp_time"] = "2026-10-30 07:00:01"     # stamp in a.mp4 -> earliest
+    s = report.sightings(m, TRACK_META, accept_pct=36, possible_pct=28)
+    first = s.iloc[0]
+    assert (first["video"], first["detected_at"], first["time_source"]) == ("a.mp4", "2026-10-30 07:00:01", "stamp")
+    b = s[s["video"] == "b.mp4"].iloc[0]
+    assert (b["detected_at"], b["time_source"]) == ("2026-11-01 08:00:05", "start_time")

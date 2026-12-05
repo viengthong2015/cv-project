@@ -1,7 +1,7 @@
 /* Map component for Streamlit (plain JS, no build step).
    mode "pick": click to choose one location -> {lat, lng, ts} is sent back to Python.
-   mode "show": coloured markers (optionally numbered, with popups), an optional path; clicking a marker
-                that has an id sends {id, ts} back to Python.
+   mode "show": coloured markers (optionally numbered, with popups and an always-visible text tag under the
+                marker, e.g. the Unit ID), an optional path; clicking a marker that has an id sends {id, ts} back.
    provider "google" (needs an API key) or "osm" (OpenStreetMap via the bundled Leaflet). */
 (function () {
   "use strict";
@@ -21,8 +21,16 @@
 
   function markerSig(list) {          // everything except the selection
     return JSON.stringify((list || []).map(function (m) {
-      return [m.lat, m.lng, m.color, m.num, m.tip, m.popup, m.label, m.id, m.radius];
+      return [m.lat, m.lng, m.color, m.num, m.tip, m.popup, m.label, m.id, m.radius, m.tag];
     }));
+  }
+  function esc(text) {
+    return String(text).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function tagHtml(m) {                // one line per "\n" in the tag (e.g. Unit ID, then date-time)
+    return '<div class="tag" style="border-color:' + m.color + '">' + esc(m.tag).split("\n").join("<br>") + "</div>";
   }
   function pinHtml(m, sel) {
     return '<div class="pin' + (sel ? " sel" : "") + '" style="background:' + m.color + '">' + m.num + "</div>";
@@ -48,7 +56,7 @@
     },
     clearPin: function () { if (S.pin) { S.map.removeLayer(S.pin); S.pin = null; } },
     setMarkers: function (list) {
-      S.items.forEach(function (it) { S.map.removeLayer(it.layer); });
+      S.items.forEach(function (it) { S.map.removeLayer(it.layer); if (it.tag) { S.map.removeLayer(it.tag); } });
       S.items = list.map(function (m) {
         var layer;
         if (m.num != null) {
@@ -63,7 +71,12 @@
         if (m.popup || m.label) { layer.bindPopup(m.popup || m.label, { maxWidth: 320, minWidth: 220, autoPanPadding: [24, 24] }); }
         if (m.id != null) { layer.on("click", function () { sendValue({ id: m.id }); }); }
         layer.addTo(S.map);
-        return { m: m, layer: layer };
+        var tag = null;
+        if (m.tag) {                       // text under the marker (not clickable, so the marker stays clickable)
+          tag = L.marker([m.lat, m.lng], { icon: L.divIcon({ className: "tag-anchor", html: tagHtml(m), iconSize: [0, 0] }),
+                                           interactive: false, keyboard: false, zIndexOffset: 500 }).addTo(S.map);
+        }
+        return { m: m, layer: layer, tag: tag };
       });
     },
     select: function (id, open) {
@@ -121,8 +134,25 @@
       else { S.pin.setPosition({ lat: lat, lng: lng }); }
     },
     clearPin: function () { if (S.pin) { S.pin.setMap(null); S.pin = null; } },
+    tagOverlay: function (m) {             // an HTML text tag under a marker (google.maps.OverlayView)
+      var g = window.google.maps, ov = new g.OverlayView(), div = null;
+      ov.onAdd = function () {
+        div = document.createElement("div");
+        div.className = "tag-anchor";
+        div.style.position = "absolute";
+        div.innerHTML = tagHtml(m);
+        this.getPanes().markerLayer.appendChild(div);
+      };
+      ov.draw = function () {
+        var pt = this.getProjection().fromLatLngToDivPixel(new g.LatLng(m.lat, m.lng));
+        if (pt && div) { div.style.left = pt.x + "px"; div.style.top = pt.y + "px"; }
+      };
+      ov.onRemove = function () { if (div && div.parentNode) { div.parentNode.removeChild(div); } div = null; };
+      ov.setMap(S.map);
+      return ov;
+    },
     setMarkers: function (list) {
-      S.items.forEach(function (it) { it.layer.setMap(null); });
+      S.items.forEach(function (it) { it.layer.setMap(null); if (it.tag) { it.tag.setMap(null); } });
       S.items = list.map(function (m) {
         var opts = { position: { lat: m.lat, lng: m.lng }, map: S.map, title: (m.tip || m.label || "").replace(/<[^>]*>/g, ""),
                      icon: google_.icon(m.color, m.num != null ? 13 : (m.radius || 9)) };
@@ -133,7 +163,7 @@
           if (content) { S.info.setContent(content); S.info.open(S.map, mk); }
           if (m.id != null) { sendValue({ id: m.id }); }
         });
-        return { m: m, layer: mk };
+        return { m: m, layer: mk, tag: m.tag ? google_.tagOverlay(m) : null };
       });
     },
     select: function (id, open) {

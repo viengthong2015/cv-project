@@ -52,7 +52,7 @@ def map_markers(markers: list[dict], key: str, height: int = 420, path: list[lis
 
     Each marker: {'lat', 'lng', 'color'} and optionally 'num' (number inside the marker), 'tip' (hover text),
     'popup' (HTML shown on click), 'id' (sent back on click), 'selected' (highlight + open popup),
-    'radius' (size of an un-numbered dot). `path` = [[lat, lng], ...] draws a dashed line in that order.
+    'radius' (size of an un-numbered dot), 'tag' (short text always shown under the marker, e.g. the Unit ID). `path` = [[lat, lng], ...] draws a dashed line in that order.
     """
     api_key = google_maps_key()
     center = [markers[0]["lat"], markers[0]["lng"]] if markers else list(DEFAULT_CENTER)

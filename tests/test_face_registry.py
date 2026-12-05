@@ -160,3 +160,30 @@ def test_delete_photo_keeps_file_used_elsewhere(tmp_path: Path):
     reg.delete_face("F-0001", tmp_path)
     reg.delete_face("F-0002", tmp_path)
     assert not Path(reg.abs_path(photo)).exists()
+
+
+def test_register_face_stores_person_details(tmp_path: Path):
+    details = {"first_name": " Somchai ", "last_name": "Vongsa", "birth_date": "1990-04-13", "gender": "male",
+               "province": "ນະຄອນຫຼວງ ວຽງຈັນ", "province_id": "W6sNfkJcXGC", "district": "ຈັນທະບູລີ",
+               "district_id": "J41dVMJoZF7", "village": "ສີສະເກດ", "village_id": "abc12345678",
+               "nationality": "Laos", "nationality_code": "LA"}
+    rec = _register(tmp_path, "F-0001", details=details)
+    f = reg.load_faces(tmp_path)["F-0001"]
+    assert rec["name"] == f["name"] == "Somchai Vongsa"
+    assert reg.person_details(f) == {**details, "first_name": "Somchai"}
+
+
+def test_person_details_of_old_record_uses_name_as_first_name(tmp_path: Path):
+    _register(tmp_path, "F-0001", name="Ana")
+    d = reg.person_details(reg.load_faces(tmp_path)["F-0001"])
+    assert (d["first_name"], d["last_name"], d["gender"]) == ("Ana", "", "")
+
+
+def test_identify_ranks_people_by_their_best_photo(tmp_path: Path):
+    _register(tmp_path, "F-0001")                    # embedding _emb(6)
+    _register(tmp_path, "F-0002x")                   # embedding _emb(7)
+    _add(tmp_path, "F-0001", seed=42, photo="second.jpg")
+    ranked = reg.identify(_emb(42), folder=tmp_path)
+    assert [r["face"]["face_id"] for r in ranked] == ["F-0001", "F-0002x"]
+    assert ranked[0]["ref_no"] == 2 and ranked[0]["similarity"] == pytest.approx(1.0, abs=1e-5)
+    assert reg.identify(np.zeros(128), folder=tmp_path) == []

@@ -17,13 +17,16 @@ from core import video_search as vs
 from i18n import t
 from ui import common as ui
 from ui import faces_ui as fu
+from ui import tiles
 from ui import videos as vids
+from ui.person import person_facts, person_form, village_location
+from ui.video_form import clear_form
 
 ui.require_shell("pages/search.py")  # run inside app.py (language, sidebar, state)
 
 ss = st.session_state
 MATCH_COLS = ["video", "frame", "time_s", "timestamp", "score_pct", "cosine", "x", "y", "w", "h",
-              "snapshot", "face_crop", "review", "ref_no"]
+              "snapshot", "face_crop", "review", "ref_no", "stamp_time"]
 DET_COLS = ["video", "frame", "time_s", "score_pct", "x", "y", "w", "h", "ref_no"]
 WIDTHS = [320, 480, 640, 800, 960, 1280, 1920]
 
@@ -68,6 +71,54 @@ def pick_registered(face_id: str) -> None:
     ss.ps_change = False
 
 
+MAX_CANDIDATES = 3
+
+
+def use_unregistered(sel: dict) -> None:
+    fu.set_target_from_selection(sel)
+    ss.ps_change = False
+
+
+def identify_tab(faces: list[dict]) -> None:
+    """Search by photo: who is this? Compare the chosen face with every registered person and show their
+    details; then search the videos for that person (or for the face itself if nobody matches)."""
+    st.caption(t("ps.identify_note"))
+    sel = fu.photo_face_picker("psid")
+    if sel is None:
+        return
+    aligned, emb = fu.embed(sel)
+    accept, possible = ss.accept_pct, ss.possible_pct
+    ranked = [dict(r, pct=fc.to_percent(r["similarity"])) for r in reg.identify(emb, faces)]
+    found = [r for r in ranked if r["pct"] >= possible][:MAX_CANDIDATES]
+    st.markdown(f"**{t('ps.identify_result')}**")
+    if not faces:
+        st.info(t("ps.no_registered"))
+    elif not found:
+        best = ranked[0]["pct"] if ranked else 0.0
+        st.warning(t("ps.identify_none", n=len(faces), s=f"{best:.1f}", p=f"{possible:.0f}"))
+    for i, r in enumerate(found):
+        f, pct = r["face"], r["pct"]
+        status = fc.match_status(pct, accept, possible)
+        with st.container(border=True):
+            c1, c2, c3 = st.columns([1, 4, 1.6], gap="medium")
+            c1.image(ui.rgb(aligned), caption=t("ps.identify_query"), width="stretch")
+            crop = reg.cover(f).get("crop")
+            if crop and reg.abs_path(crop).is_file():
+                c1.image(str(reg.abs_path(crop)), caption=t("ps.identify_registered", k=r["ref_no"]), width="stretch")
+            with c2:
+                st.markdown(f"**{reg.display_name(f)}** · {ui.status_text(status)} **{pct:.1f}%**")
+                st.markdown(tiles.facts_html(person_facts(f)), unsafe_allow_html=True)
+                if status == "review":
+                    st.caption(t("ps.identify_review", a=f"{accept:.0f}"))
+            c3.button(t("ps.identify_pick"), icon=":material/person_search:", key=f"psid_pick_{f['face_id']}",
+                      type="primary" if i == 0 and status == "accepted" else "secondary", width="stretch",
+                      on_click=pick_registered, args=(f["face_id"],))
+    if not found or all(fc.match_status(r["pct"], accept, possible) != "accepted" for r in found):
+        st.button(t("ps.identify_use_face"), icon=":material/face:", key="psid_unreg",
+                  type="primary" if not found else "secondary", on_click=use_unregistered, args=(sel,),
+                  help=t("ps.identify_use_face_help"))
+
+
 st.markdown(f"#### {t('ps.step1')}")
 if not changing:
     c1, c2, c3 = st.columns([1, 6, 2], vertical_alignment="center")
@@ -83,32 +134,57 @@ if not changing:
         st.image([r for _, r in shown_refs], width=64, caption=[t("ref.photo_no", k=i) for i, _ in shown_refs])
 else:
     faces = reg.faces_list()
-    tab_labels = [t("ps.tab_registered"), t("ps.tab_upload")]
-    tab_reg, tab_up = st.tabs(tab_labels, default=tab_labels[0] if faces else tab_labels[1])
+    tab_labels = [t("ps.tab_registered"), t("ps.tab_identify"), t("ps.tab_upload")]
+    tab_reg, tab_id, tab_up = st.tabs(tab_labels, default=tab_labels[0] if faces else tab_labels[2])
     with tab_reg:
         if not faces:
             st.info(t("ps.no_registered"))
             st.page_link("pages/reference.py", label=t("ps.go_reference"), icon=":material/face:")
         else:
             st.caption(t("ps.pick_registered"))
-            fu.face_cards(faces, "pscard", [(t("ps.select"), ":material/check:", pick_registered)],
-                          current=(target or {}).get("face_id"))
+            query = st.text_input(t("ref.filter_text"), key="ps_face_q", placeholder=t("ref.filter_text_ph"),
+                                  icon=":material/search:").strip().lower()
+            shown = [f for f in faces if not query or query in " ".join(
+                [f.get("name", ""), f["face_id"], *reg.person_details(f).values()]).lower()]
+            if shown:
+                fu.face_cards(shown, "pscard", [(t("ps.select"), ":material/check:", pick_registered)],
+                              current=(target or {}).get("face_id"))
+            else:
+                st.info(t("ref.no_match"))
+    with tab_id:
+        identify_tab(faces)
     with tab_up:
         sel = fu.photo_face_picker("ps")
         if sel is not None:
             save = st.checkbox(t("ps.save_face"), value=True, key="ps_save", help=t("ps.save_face_help"))
-            pname = st.text_input(f"{t('ref.person_name')} ({t('meta.optional')})", key="ps_name") if save else ""
+            details, face_id, lat, lng = {}, "", None, None
+            if save:                                   # the same details as Reference Face › Register
+                ss.setdefault("ps_fid", reg.next_face_id())
+                with st.container(border=True):
+                    st.markdown(f"**{t('ref.person_info')}**")
+                    details = person_form("psp", {})
+                    c1, c2 = st.columns([2, 3], gap="large")
+                    with c1:
+                        face_id = st.text_input(t("ref.face_id"), key="ps_fid", max_chars=30,
+                                                help=t("ref.face_id_help"))
+                    with c2:
+                        lat, lng = village_location(details, "ps_map")
             if st.button(t("ps.use_face"), type="primary", icon=":material/check:"):
-                if save:
-                    rec = fu.register_selected(sel, reg.next_face_id(), name=pname, origin="search")
-                    fu.set_target_from_face(rec)
-                    ss["_ps_flash"] = t("ref.registered", who=reg.display_name(rec))
+                try:
+                    if save:
+                        rec = fu.register_selected(sel, face_id, lat=lat, lng=lng, origin="search", details=details)
+                        fu.set_target_from_face(rec)
+                        ss["_ps_flash"] = t("ref.registered", who=reg.display_name(rec))
+                    else:
+                        fu.set_target_from_selection(sel)
+                except ValueError as err:
+                    st.error(t(f"ref.err.{err}", fid=face_id))
                 else:
-                    fu.set_target_from_selection(sel)
-                ss.ps_change = False
-                ss["ps_gen"] = ss.get("ps_gen", 0) + 1
-                ss.pop("ps_name", None)
-                st.rerun()
+                    ss.ps_change = False
+                    ss["ps_gen"] = ss.get("ps_gen", 0) + 1
+                    ss.pop("ps_fid", None)                 # new Face ID + empty form next time
+                    clear_form("psp")
+                    st.rerun()
     if target is not None:
         st.button(t("ps.keep", who=fu.target_label(target)), icon=":material/undo:",
                   on_click=lambda: ss.update(ps_change=False))

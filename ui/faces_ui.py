@@ -77,11 +77,11 @@ def _stored(sel: dict) -> tuple[np.ndarray, np.ndarray, np.ndarray, str]:
 
 
 def register_selected(sel: dict, face_id: str, name: str = "", lat: float | None = None,
-                      lng: float | None = None, origin: str = "register") -> dict:
+                      lng: float | None = None, origin: str = "register", details: dict | None = None) -> dict:
     """Store the photo and the chosen face permanently as a new person. Raises ValueError for a bad Face ID."""
     aligned, emb, crop, photo = _stored(sel)
     return reg.register_face(face_id, emb, crop, aligned, photo, list(sel["row"][:4]), name=name,
-                             lat=lat, lng=lng, source_name=sel["name"], origin=origin)
+                             lat=lat, lng=lng, source_name=sel["name"], origin=origin, details=details)
 
 
 def add_selected_photo(sel: dict, face_id: str) -> dict:

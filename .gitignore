@@ -7,8 +7,9 @@ __pycache__/
 # Downloaded models (see README › Model download)
 models/*.onnx
 
-# Uploads, snapshots, results and embeddings stay on this computer
-data/
+# data/ (videos, registered faces, snapshots, results) IS committed on purpose, so the deployed
+# Streamlit app starts with them after it sleeps or restarts. Temporary upload parts are not.
+data/**/*.part
 
 # API keys (Google Maps)
 .streamlit/secrets.toml

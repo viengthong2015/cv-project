@@ -22,6 +22,7 @@ import pandas as pd
 
 from core import faces as fc
 from core import image_ops as ops
+from core import stamp_ocr
 from core import storage
 
 DEFAULT_FPS = 25.0
@@ -202,6 +203,7 @@ def search_video(info: VideoInfo, targets: np.ndarray, detector, recognizer,
         res.frames_processed += 1
         ts = round(frame_to_timestamp(idx, info.fps), 3)
         frame_path: Path | None = None
+        stamp: str | None = None                 # date-time printed on this frame (read once, when needed)
         for j, row in enumerate(found):
             emb = fc.face_embedding(recognizer, fc.align_face(recognizer, proc, row))
             cos, ref_idx = fc.best_match(targets, emb)
@@ -216,6 +218,8 @@ def search_video(info: VideoInfo, targets: np.ndarray, detector, recognizer,
             if frame_path is None:
                 frame_path = snapshot_dir / f"frame_{idx:06d}.jpg"
                 cv2.imwrite(str(frame_path), proc, [cv2.IMWRITE_JPEG_QUALITY, 88])
+            if stamp is None:
+                stamp = stamp_ocr.read_stamp(frame)
             crop = ops.resize_max_side(fc.crop_face(proc, row, margin=0.25), 160)
             crop_path = snapshot_dir / f"face_{idx:06d}_{j}.jpg"
             cv2.imwrite(str(crop_path), crop, [cv2.IMWRITE_JPEG_QUALITY, 90])
@@ -223,14 +227,47 @@ def search_video(info: VideoInfo, targets: np.ndarray, detector, recognizer,
                 "video": info.name, "frame": idx, "time_s": ts, "timestamp": format_timestamp(ts),
                 "score_pct": pct, "cosine": round(cos, 4), "x": x, "y": y, "w": w, "h": h,
                 "snapshot": storage.to_rel(frame_path), "face_crop": storage.to_rel(crop_path),
-                "review": "", "ref_no": ref_idx + 1,
+                "review": "", "ref_no": ref_idx + 1, "stamp_time": stamp,
             })
         if progress_cb:
             progress_cb(min(1.0, (idx + 1) / total))
     if progress_cb:
         progress_cb(1.0)
+    fill_stamp_times(res.matches)
     res.seconds = time.perf_counter() - t0
     return res
+
+
+STAMP_TOL_S = 1.0        # reads of one clock differ by less than 1 s (the stamp shows whole seconds)
+
+
+def fill_stamp_times(matches: list[dict]) -> None:
+    """Give every match the date-time of the stamp printed in the video ('' if the video has none).
+
+    The stamp clock runs with the video, so offset = stamp - position in the video is the same for all
+    frames. A stamp shows whole seconds, so each read only says "the clock is at least this far ahead":
+    the largest offset of the reads that agree with the median is used. A frame whose stamp could not be
+    read still gets a time, and a misread stamp (far from the median) is ignored. If fewer than 60 % of
+    the reads agree, the stamps are not trusted and no times are given.
+    """
+    from datetime import datetime, timedelta
+    reads = [(m["time_s"], datetime.strptime(m["stamp_time"], "%Y-%m-%d %H:%M:%S"))
+             for m in matches if m.get("stamp_time")]
+    if not reads:
+        for m in matches:
+            m["stamp_time"] = ""
+        return
+    base = min(dt for _, dt in reads)
+    offsets = np.array([(dt - base).total_seconds() - t for t, dt in reads])
+    med = float(np.median(offsets))
+    inliers = np.abs(offsets - med) <= STAMP_TOL_S
+    if inliers.mean() < 0.6:
+        for m in matches:
+            m["stamp_time"] = ""
+        return
+    offset = float(np.max(offsets[inliers])) + 1e-6
+    for m in matches:
+        m["stamp_time"] = (base + timedelta(seconds=offset + float(m["time_s"]))).strftime("%Y-%m-%d %H:%M:%S")
 
 
 def ref_number(value) -> int | None:

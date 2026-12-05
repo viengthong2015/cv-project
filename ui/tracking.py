@@ -64,6 +64,16 @@ def when_text(r) -> str:
     return f"{vids.fmt_date(r['date'])} · {t('track.in_video', t=vs.format_timestamp(r['t_start']))}"
 
 
+def unit_tag(unit_id) -> str:
+    """Text tag shown under a map marker: the Unit ID of the video ('' if it has none)."""
+    return "" if unit_id is None or (isinstance(unit_id, float) and pd.isna(unit_id)) else str(unit_id).strip()
+
+
+def tag_time(r) -> str:
+    """Date-time of a sighting for its map tag ('23/11/2026 19:09:05'), '' if it is not known."""
+    return when_text(r) if r["detected_at"] else ""
+
+
 def _loc(r) -> str:
     return f"{r['lat']:.5f}, {r['lng']:.5f}" if pd.notna(r["lat"]) and pd.notna(r["lng"]) else "–"
 
@@ -124,7 +134,8 @@ def tracking_section(matches: pd.DataFrame, rep: pd.DataFrame, summary: dict, ac
             continue
         markers.append({"lat": float(r["plot_lat"]), "lng": float(r["plot_lng"]), "color": COLORS[r["status"]],
                         "num": int(r["order"]), "id": int(r["order"]), "selected": int(r["order"]) == sel,
-                        "tip": f"#{int(r['order'])} · {when_text(r)} · {r['title']}", "popup": _popup(r, person)})
+                        "tip": f"#{int(r['order'])} · {when_text(r)} · {r['title']}", "popup": _popup(r, person),
+                        "tag": "\n".join(x for x in (unit_tag(r["unit_id"]), tag_time(r)) if x)})
         path.append([float(r["plot_lat"]), float(r["plot_lng"])])
     if show_empty:
         seen = set(s["video"])
@@ -132,6 +143,7 @@ def tracking_section(matches: pd.DataFrame, rep: pd.DataFrame, summary: dict, ac
             if r.video not in seen and pd.notna(r.lat) and pd.notna(r.lng):
                 markers.append({"lat": float(r.lat), "lng": float(r.lng), "color": STATUS_MARKER_COLORS["not_found"],
                                 "radius": 7, "tip": f"{r.title} · {t('dash.status.not_found')}",
+                                "tag": unit_tag(r.unit_id),
                                 "popup": f"<div class='pop'><div class='head'>{html.escape(str(r.title))}</div>"
                                          f"{html.escape(vids.fmt_date(r.date))} · {html.escape(r.unit_id or '–')}<br>"
                                          f"{html.escape(t('track.no_sighting'))}</div>"})

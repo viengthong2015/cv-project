@@ -8,12 +8,15 @@ from datetime import date
 import pandas as pd
 import streamlit as st
 
+from core import face_registry as reg
 from core import report as rp
 from core import storage
 from core import video_search as vs
 from i18n import t
 from ui import common as ui
+from ui import tiles
 from ui.evidence import show_evidence
+from ui.person import person_facts
 from ui.tracking import tracking_section
 
 ui.require_shell("pages/dashboard.py")  # run inside app.py (language, sidebar, state)
@@ -70,6 +73,18 @@ with st.container(border=True, key="dash_head"):
                     f":material/schedule: {t('dash.head_meta', when=when, v=len(per_video), n=n_refs)}")
         if len(refs) > 1:
             st.image(refs, width=40)
+        # everything registered about the person (current values from Reference Face)
+        face = reg.load_faces().get(who.get("face_id", "")) if who.get("face_id") else None
+        if face:
+            facts = person_facts(face)
+            half = (len(facts) + 1) // 2
+            left, right = st.columns(2, gap="medium")
+            left.markdown(tiles.facts_html(facts[:half]), unsafe_allow_html=True)
+            right.markdown(tiles.facts_html(facts[half:]), unsafe_allow_html=True)
+        elif who.get("face_id"):
+            st.caption(t("dash.person_deleted"))
+        else:
+            st.caption(t("dash.person_unregistered"))
     c3.page_link("pages/search.py", label=t("dash.new_search"), icon=":material/person_search:")
     units = sorted({u for u in rep_all["unit_id"] if u})
     dates = sorted({d for d in rep_all["date"] if d})
