@@ -1,0 +1,53 @@
+{
+ "videos": 3,
+ "faces": 995,
+ "matches_saved": 155,
+ "frames": 296,
+ "seconds": 17.04,
+ "video_seconds": 55.8,
+ "sec_per_min": 18.33,
+ "possible_pct_at_search": 28.0,
+ "settings": {
+  "frame_interval": 5,
+  "min_face_size": 20,
+  "process_width": 1280,
+  "denoise": false,
+  "clahe": false,
+  "possible_pct": 28.0
+ },
+ "target": {
+  "source": "Screenshot 2026-11-28 145425.png",
+  "face_no": 0,
+  "face_id": "F-0001",
+  "name": "owen",
+  "label": "owen (F-0001)",
+  "n_refs": 1
+ },
+ "per_video": [
+  {
+   "video": "WhatsApp_Video_2026-11-29_at_11.48.25_stamped.mp4",
+   "duration_s": 13.07,
+   "frames_processed": 79,
+   "faces": 453,
+   "matches": 0,
+   "seconds": 5.84
+  },
+  {
+   "video": "WhatsApp_Video_2026-11-28_at_12.37.54_stamped.mp4",
+   "duration_s": 9.11,
+   "frames_processed": 55,
+   "faces": 58,
+   "matches": 0,
+   "seconds": 1.46
+  },
+  {
+   "video": "WhatsApp_Video_2026-11-23_at_19.09.00_stamped.mp4",
+   "duration_s": 33.62,
+   "frames_processed": 162,
+   "faces": 484,
+   "matches": 155,
+   "seconds": 9.63
+  }
+ ],
+ "finished": "2026-12-05T13:08:32"
+}

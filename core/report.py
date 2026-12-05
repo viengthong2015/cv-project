@@ -71,7 +71,7 @@ def date_summary(rep: pd.DataFrame) -> pd.DataFrame:
 
 # ---------------------------------------------------------------- tracking map
 SIGHTING_COLS = ["order", "video", "title", "unit_id", "date", "start_time", "lat", "lng", "t_start", "t_end",
-                 "best_pct", "status", "frame", "face_crop", "snapshot", "detected_at", "ref_no"]
+                 "best_pct", "status", "frame", "face_crop", "snapshot", "detected_at", "ref_no", "time_source"]
 
 
 def _seconds(hms: str | None) -> float | None:
@@ -91,6 +91,8 @@ def sightings(matches: pd.DataFrame, meta: dict, accept_pct: float, possible_pct
     matches is accepted, else 'review'. The best match gives frame / face_crop / snapshot / ref_no (the
     reference photo that matched; None for results of the older one-photo version). If the video has a
     recording date and start time, detected_at = date + start time + position in the video ('' otherwise).
+    The date-time printed in the video (match column 'stamp_time', read by core/stamp_ocr.py) is preferred:
+    time_source = 'stamp', 'start_time' or ''.
     """
     shown = vs.apply_thresholds(matches, accept_pct, possible_pct) if not matches.empty else pd.DataFrame()
     rows = []
@@ -112,9 +114,13 @@ def sightings(matches: pd.DataFrame, meta: dict, accept_pct: float, possible_pct
                 continue
             best = max(g, key=lambda r: float(r["score_pct"]))
             t0, t1 = float(g[0]["time_s"]), float(g[-1]["time_s"])
-            detected = ""
-            if m.get("date") and start_s is not None:
+            detected, source = "", ""
+            stamp = str(g[0].get("stamp_time", "") or "") if "stamp_time" in g[0] else ""
+            if stamp and stamp != "nan":
+                detected, source = stamp, "stamp"
+            elif m.get("date") and start_s is not None:
                 detected = (datetime.fromisoformat(m["date"]) + timedelta(seconds=start_s + t0)).strftime("%Y-%m-%d %H:%M:%S")
+                source = "start_time"
             rows.append({
                 "video": name, "title": m.get("title") or name, "unit_id": m.get("unit_id") or "",
                 "date": m.get("date") or "", "start_time": m.get("start_time") or "",
@@ -123,8 +129,9 @@ def sightings(matches: pd.DataFrame, meta: dict, accept_pct: float, possible_pct
                 "t_start": t0, "t_end": t1, "best_pct": float(best["score_pct"]), "status": status,
                 "frame": int(best.get("frame", 0) or 0), "face_crop": str(best.get("face_crop", "") or ""),
                 "snapshot": str(best.get("snapshot", "") or ""), "detected_at": detected,
-                "ref_no": vs.ref_number(best.get("ref_no")),
-                "_key": (m.get("date") or "9999-12-31", (start_s or 0.0) + t0, name),
+                "ref_no": vs.ref_number(best.get("ref_no")), "time_source": source,
+                "_key": ((detected[:10], _seconds(detected[11:]) or 0.0, name) if detected else
+                         (m.get("date") or "9999-12-31", (start_s or 0.0) + t0, name)),
             })
     if not rows:
         return pd.DataFrame(columns=SIGHTING_COLS)

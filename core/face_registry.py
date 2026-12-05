@@ -3,7 +3,8 @@
 One person (Face ID) can have several reference photos - other angles, light, glasses, an older or newer
 photo. Person Search compares every face in the videos with all of them and keeps the best match.
 
-data/faces/faces.json   {face_id: {face_id, name, lat, lng, created_at, origin,
+data/faces/faces.json   {face_id: {face_id, name, first_name, last_name, birth_date, gender, province,
+                                    district, village, nationality, nationality_code, lat, lng, created_at, origin,
                                     photos: [{photo, crop, aligned, box, embedding, source_name, added_at}, ...]}}
 data/faces/photos/      the uploaded photos (each photo stored once, named by its content hash)
 data/faces/crops/       face crop (thumbnail) and aligned 112x112 face of every reference photo
@@ -29,6 +30,11 @@ FACES_DIR = storage.DATA_DIR / "faces"
 FACES_FILE = "faces.json"
 ID_PATTERN = re.compile(r"^F-(\d+)$")
 PHOTO_KEYS = ("photo", "crop", "aligned", "box", "embedding", "source_name")
+# personal details of a registered person (all optional text; birth_date is ISO "YYYY-MM-DD", gender "male"/"female",
+# nationality = option name and nationality_code = option code of the DHIS2 "Countries" option set, e.g. "Laos" / "LA")
+# province/district/village = Lao name and *_id = organisation unit ID of the DHIS2 address lists.
+PERSON_FIELDS = ("first_name", "last_name", "birth_date", "gender", "province", "province_id", "district",
+                 "district_id", "village", "village_id", "nationality", "nationality_code")
 SAME_BOX_PX = 2.0        # the same face in the same photo: every box number within 2 pixels
 
 
@@ -84,6 +90,22 @@ def display_name(face: dict) -> str:
     return f"{name} ({face['face_id']})" if name else face["face_id"]
 
 
+def full_name(first: str, last: str) -> str:
+    """'First Last' (either part may be empty)."""
+    return " ".join(p for p in (str(first or "").strip(), str(last or "").strip()) if p)
+
+
+def person_details(face: dict) -> dict[str, str]:
+    """The personal details of a face, every field present ('' when not set).
+
+    An older record that only has 'name' shows that name as the first name.
+    """
+    d = {k: str(face.get(k) or "").strip() for k in PERSON_FIELDS}
+    if not d["first_name"] and not d["last_name"]:
+        d["first_name"] = str(face.get("name") or "").strip()
+    return d
+
+
 def photos_of(face: dict) -> list[dict]:
     """The reference photos of a person (works for old one-photo records too)."""
     return _normalize(face)["photos"]
@@ -137,8 +159,11 @@ def _photo_entry(face_id: str, embedding: np.ndarray, crop_bgr: np.ndarray, alig
 def register_face(face_id: str, embedding: np.ndarray, crop_bgr: np.ndarray, aligned_bgr: np.ndarray,
                   photo: str, box: list[float], name: str = "", lat: float | None = None,
                   lng: float | None = None, source_name: str = "", origin: str = "register",
-                  folder: Path = FACES_DIR) -> dict:
-    """Save a new person with one reference photo. Raises ValueError('face_id_empty' / 'face_id_taken')."""
+                  details: dict | None = None, folder: Path = FACES_DIR) -> dict:
+    """Save a new person with one reference photo. Raises ValueError('face_id_empty' / 'face_id_taken').
+
+    `details` holds the optional PERSON_FIELDS; when it has a first/last name, `name` becomes 'First Last'.
+    """
     face_id = str(face_id).strip()
     if not face_id:
         raise ValueError("face_id_empty")
@@ -146,8 +171,10 @@ def register_face(face_id: str, embedding: np.ndarray, crop_bgr: np.ndarray, ali
     if face_id in data:
         raise ValueError("face_id_taken")
     entry = _photo_entry(face_id, embedding, crop_bgr, aligned_bgr, photo, box, source_name, folder)
+    info = {k: str((details or {}).get(k) or "").strip() for k in PERSON_FIELDS}
     rec = {
-        "face_id": face_id, "name": str(name or "").strip(),
+        "face_id": face_id, "name": full_name(info["first_name"], info["last_name"]) or str(name or "").strip(),
+        **info,
         "lat": None if lat is None else float(lat), "lng": None if lng is None else float(lng),
         "created_at": entry["added_at"], "origin": origin, "photos": [entry],
     }
@@ -218,3 +245,25 @@ def delete_face(face_id: str, folder: Path = FACES_DIR) -> None:
         return
     _write(data, folder)
     _remove_files(rec.get("photos", []), data)
+
+
+def identify(embedding: np.ndarray, faces: list[dict] | None = None, folder: Path = FACES_DIR) -> list[dict]:
+    """Compare one face with every registered person (1:N identification), most similar first.
+
+    Each person's score is the best cosine similarity over all their reference photos.
+    Returns [{face, similarity, ref_no (1-based photo that matched)}, ...] for people that have photos.
+    """
+    e = np.asarray(embedding, np.float32).ravel()
+    n = float(np.linalg.norm(e))
+    if n == 0:
+        return []
+    e = e / n
+    out = []
+    for f in faces_list(folder) if faces is None else faces:
+        vecs = face_vectors(f)
+        if len(vecs) == 0:
+            continue
+        sims = vecs @ e
+        k = int(np.argmax(sims))
+        out.append({"face": f, "similarity": float(sims[k]), "ref_no": k + 1})
+    return sorted(out, key=lambda r: -r["similarity"])

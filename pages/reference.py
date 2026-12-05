@@ -20,7 +20,8 @@ from ui import common as ui
 from ui import faces_ui as fu
 from ui import tiles
 from ui.map_picker import map_markers
-from ui.video_form import clear_form, location_picker
+from ui.person import GENDERS, address_text, person_form, village_location
+from ui.video_form import clear_form
 
 ui.require_shell("pages/reference.py")  # run inside app.py (language, sidebar, state)
 
@@ -158,9 +159,14 @@ def details_dialog(face_id: str) -> None:
             st.image(crop, width="stretch")
     with right:
         origin = f.get("origin") or "register"
+        d = reg.person_details(f)
         rows = [
             (t("ref.person_name"), tiles.esc(f.get("name") or t("ref.unnamed"))),
             (t("ref.face_id"), f'<b class="fs-unit">{tiles.esc(face_id)}</b>'),
+            (t("ref.birth_date"), fmt_dt(d["birth_date"]) if d["birth_date"] else "–"),
+            (t("ref.gender"), tiles.esc(t(f"ref.gender.{d['gender']}")) if d["gender"] in GENDERS else "–"),
+            (t("ref.nationality"), tiles.esc(d["nationality"] or "–")),
+            (t("ref.address"), tiles.esc(address_text(d))),
             (t("ref.f.photos"), str(len(reg.photos_of(f)))),
             (t("ref.f.created"), fmt_dt(f.get("created_at"), with_time=True)),
             (t("ref.f.source"), tiles.esc(reg.cover(f).get("source_name") or "–")),
@@ -173,13 +179,13 @@ def details_dialog(face_id: str) -> None:
                           "label": reg.display_name(f)}], key="refdlg_map", height=170)
     action_buttons(face_id, "view")
     with st.expander(t("ref.edit"), icon=":material/edit:"):
-        new_name = st.text_input(f"{t('ref.person_name')} ({t('meta.optional')})", value=f.get("name", ""),
-                                 key=f"ref_edit_name_{face_id}", max_chars=80)
-        lat, lng = location_picker(f"ref_edit_{face_id}", f, required=False, map_height=240)
+        details = person_form(f"ref_edit_{face_id}", f)
+        new_name = reg.full_name(details["first_name"], details["last_name"])
+        lat, lng = village_location(details, f"ref_edit_map_{face_id}", keep=(f.get("lat"), f.get("lng")))
         if st.button(t("meta.save_changes"), icon=":material/save:", key=f"refdlg_save_{face_id}"):
-            reg.update_face(face_id, name=new_name.strip(), lat=lat, lng=lng)
+            reg.update_face(face_id, name=new_name, lat=lat, lng=lng, **details)
             if (ss.target or {}).get("face_id") == face_id:
-                ss.target["name"] = new_name.strip()
+                ss.target["name"] = new_name
             ss["ref_flash"] = t("meta.saved")
             st.rerun()
 
@@ -245,21 +251,23 @@ def add_dialog() -> None:
         return
     ss.setdefault("reg_fid", reg.next_face_id())
     with st.container(border=True):
+        st.markdown(f"**{t('ref.person_info')}**")
+        details = person_form("regp", {})
         c1, c2 = st.columns([2, 3], gap="large")
         with c1:
-            name = st.text_input(f"{t('ref.person_name')} ({t('meta.optional')})", key="reg_name", max_chars=80)
             face_id = st.text_input(t("ref.face_id"), key="reg_fid", max_chars=30, help=t("ref.face_id_help"))
         with c2:
-            lat, lng = location_picker("reg", {}, required=False, map_height=240)
+            lat, lng = village_location(details, "reg_map")
         if st.button(t("ref.register_btn"), type="primary", icon=":material/how_to_reg:"):
             try:
-                rec = fu.register_selected(sel, face_id, name=name, lat=lat, lng=lng)
+                rec = fu.register_selected(sel, face_id, lat=lat, lng=lng, details=details)
             except ValueError as err:
                 st.error(t(f"ref.err.{err}", fid=face_id))
             else:
                 fu.set_target_from_face(rec)
-                for k in ("reg_name", "reg_fid", "reg_lat", "reg_lng", "reg_map", "reg_map_ts"):
+                for k in ("reg_fid",):
                     ss.pop(k, None)                           # empty form + new Face ID next time
+                clear_form("regp")
                 ss["reg_gen"] = ss.get("reg_gen", 0) + 1      # empty uploader
                 ss["_ps_flash"] = t("ref.registered", who=reg.display_name(rec))
                 st.switch_page("pages/search.py")             # next step: Person Search
@@ -279,7 +287,6 @@ def open_action(action: str, face_id: str | None) -> None:
                           tiles.MENU_ICONS["add_photo"], add_photo_dialog, face_id)
     elif action == "details":
         clear_form(f"ref_edit_{face_id}")                 # the edit form starts from the stored values
-        ss.pop(f"ref_edit_name_{face_id}", None)
         tiles.open_dialog(t("tile.details"), ":material/info:", details_dialog, face_id)
     elif action == "search":
         search_person(face_id)
@@ -315,7 +322,8 @@ st.caption(t("ref.summary", n=len(faces), p=sum(len(reg.photos_of(f)) for f in f
 f1, f2 = st.columns([4, 1.4], vertical_alignment="bottom")
 query = f1.text_input(t("ref.filter_text"), key="ref_q", placeholder=t("ref.filter_text_ph")).strip().lower()
 add_clicked = f2.button(t("ref.add"), icon=":material/add_a_photo:", type="primary", width="stretch", key="ref_add")
-items = [f for f in faces if not query or query in f"{f.get('name', '')} {f['face_id']}".lower()]
+items = [f for f in faces if not query or query in " ".join(
+    [f.get("name", ""), f["face_id"], *reg.person_details(f).values()]).lower()]
 
 if not items:
     st.info(t("ref.no_match"))

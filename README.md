@@ -45,12 +45,15 @@ The app also contains a **CV Laboratory** that demonstrates all **16 course topi
   - The **Video library** page shows every stored video as a grid of cards (preview picture, length, name, date, Unit ID) with filters.
   - Browsers play MP4 with H.264, VP9 or AV1. For other files (e.g. AVI), a time slider shows the frames instead.
   - Each card has a **⋮ menu**: *Play*, *View details* (details, location map, edit), *Search this video*, *Add new videos* and *Delete* (asks first). *Add new videos* is also the button above the grid.
+- **Search by photo (who is this?):** on Person Search, the tab *Search by photo* takes a photo, lets you choose a face and compares it with every registered person (1:N identification, best match over all of a person's reference photos). Up to 3 people at or above *Possible match %* are shown with their match % and all their registered details; one click searches the videos for that person. If nobody matches, the face itself can be searched without registering it.
 - **Choose the videos to search:** Person Search lists the stored videos with checkboxes (*Select all* / *Clear*). Only the ticked videos are searched; new uploads are ticked automatically.
 - **Video details (required for every upload):** video name, recording date (date picker), optional recording start time (then the dashboard shows the real clock time of every detection), Unit ID (pick one used before or type a new one) and the location, chosen by clicking on an interactive map. The map is Google Maps when an API key is set, otherwise OpenStreetMap (see *Google Maps* below). Details can be edited later; videos uploaded earlier without details show a warning.
 - **Dashboard:** summary of the last search:
   - **tracking map**:
     - every sighting of the person is a numbered marker in time order, joined by a dashed line that shows the movement;
     - green markers are accepted sightings, orange ones need review, and grey dots are searched places without a sighting;
+    - a label under each marker shows the video's Unit ID and the date and time of the sighting;
+    - **time printed in the video:** when a video has a date-time stamp burned into the picture (yellow digits on a dark box, `YYYY-MM-DD HH-MM-SS`), the search reads it with OpenCV (`core/stamp_ocr.py`: yellow thresholding, Otsu, connected components, digit template matching) and uses it as the sighting time. This takes priority over the recording start time. The reads of one video are combined into one clock offset, so a frame with an unreadable or misread stamp still gets the right time. A stamp that cannot be read clearly gives no time rather than a wrong one. The digit templates (`assets/ocr/digits.npz`) can be rebuilt from another stamped video with `tools/build_stamp_templates.py`;
     - clicking a marker opens a popup (reference photo + detected face, person name, Face ID, date & time, video name, Unit ID, location) and an information panel with the clip;
     - a replay slider, *Previous / Next* and a timeline follow the movement step by step, with a summary (sightings, places, km, first/last time);
   - statistic cards and key findings written as sentences;
@@ -166,6 +169,28 @@ The location picker and the dashboard map use **OpenStreetMap** by default (free
 4. Restart the app. The caption under the map then says *Map: Google Maps*. If the key is wrong or blocked, the map switches back to OpenStreetMap by itself.
 
 Both maps need internet for the map tiles. Without internet, type the coordinates under *Type the coordinates instead*. `secrets.toml` is in `.gitignore`, so the key is never committed.
+
+### DHIS2 lists: nationality and address (optional)
+
+Two parts of **Reference Face › Register a new person** come from DHIS2:
+
+- **Nationality** comes from the option set *Countries* (`Zd0Zy8VfMls`). The person record stores the option name and code, e.g. `Laos` / `LA`.
+- **Current address** comes from the organisation unit groups *Provinces* (`jblbYwuvO33`), *Districts* (`Zh1inFu0Z2O`) and *Villages* (`dGSmKUusVZG`). Each list shows only the units inside the one chosen above it. The record stores the Lao name and the organisation unit ID of each level. The person's **location** is set automatically from the village's DHIS2 coordinates and cannot be picked on the map by hand. The map is read-only, and a village without coordinates in DHIS2 gives no location.
+
+To load the lists live from the server, add this to `.streamlit/secrets.toml`:
+
+```toml
+[dhis2]
+url = "https://dhis2.asia/chilao"
+username = "your-user"
+password = "your-password"
+nationality_option_set = "Zd0Zy8VfMls"
+province_group = "jblbYwuvO33"
+district_group = "Zh1inFu0Z2O"
+village_group = "dGSmKUusVZG"
+```
+
+The app reloads the nationality list at most once an hour and the address lists at most once a day; the address download takes about 5–10 seconds. Without these settings, or when the server cannot be reached, it uses the saved copies in `assets/dhis2/`.
 
 Settings are in `.streamlit/config.toml`:
 
