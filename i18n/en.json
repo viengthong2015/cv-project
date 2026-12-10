@@ -547,7 +547,7 @@
   "ps.identify_pick": "Search for this person in the videos",
   "ps.identify_use_face": "Search the videos for this face (not registered)",
   "ps.identify_use_face_help": "Uses the face from the photo as the search target without registering it. To register it, use the Upload a photo tab.",
-  "ps.no_registered": "No registered faces yet. Upload a photo in the other tab, or register faces on Reference Face.",
+  "ps.no_registered": "No registered faces yet. Register faces on Reference Face.",
   "ps.go_reference": "Open Reference Face",
   "ps.pick_registered": "Click Select under the person you want to find.",
   "ps.select": "Select",

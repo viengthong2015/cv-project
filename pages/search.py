@@ -19,8 +19,7 @@ from ui import common as ui
 from ui import faces_ui as fu
 from ui import tiles
 from ui import videos as vids
-from ui.person import person_facts, person_form, village_location
-from ui.video_form import clear_form
+from ui.person import person_facts
 
 ui.require_shell("pages/search.py")  # run inside app.py (language, sidebar, state)
 
@@ -134,8 +133,7 @@ if not changing:
         st.image([r for _, r in shown_refs], width=64, caption=[t("ref.photo_no", k=i) for i, _ in shown_refs])
 else:
     faces = reg.faces_list()
-    tab_labels = [t("ps.tab_registered"), t("ps.tab_identify"), t("ps.tab_upload")]
-    tab_reg, tab_id, tab_up = st.tabs(tab_labels, default=tab_labels[0] if faces else tab_labels[2])
+    tab_reg, tab_id = st.tabs([t("ps.tab_registered"), t("ps.tab_identify")])
     with tab_reg:
         if not faces:
             st.info(t("ps.no_registered"))
@@ -153,38 +151,6 @@ else:
                 st.info(t("ref.no_match"))
     with tab_id:
         identify_tab(faces)
-    with tab_up:
-        sel = fu.photo_face_picker("ps")
-        if sel is not None:
-            save = st.checkbox(t("ps.save_face"), value=True, key="ps_save", help=t("ps.save_face_help"))
-            details, face_id, lat, lng = {}, "", None, None
-            if save:                                   # the same details as Reference Face › Register
-                ss.setdefault("ps_fid", reg.next_face_id())
-                with st.container(border=True):
-                    st.markdown(f"**{t('ref.person_info')}**")
-                    details = person_form("psp", {})
-                    c1, c2 = st.columns([2, 3], gap="large")
-                    with c1:
-                        face_id = st.text_input(t("ref.face_id"), key="ps_fid", max_chars=30,
-                                                help=t("ref.face_id_help"))
-                    with c2:
-                        lat, lng = village_location(details, "ps_map")
-            if st.button(t("ps.use_face"), type="primary", icon=":material/check:"):
-                try:
-                    if save:
-                        rec = fu.register_selected(sel, face_id, lat=lat, lng=lng, origin="search", details=details)
-                        fu.set_target_from_face(rec)
-                        ss["_ps_flash"] = t("ref.registered", who=reg.display_name(rec))
-                    else:
-                        fu.set_target_from_selection(sel)
-                except ValueError as err:
-                    st.error(t(f"ref.err.{err}", fid=face_id))
-                else:
-                    ss.ps_change = False
-                    ss["ps_gen"] = ss.get("ps_gen", 0) + 1
-                    ss.pop("ps_fid", None)                 # new Face ID + empty form next time
-                    clear_form("psp")
-                    st.rerun()
     if target is not None:
         st.button(t("ps.keep", who=fu.target_label(target)), icon=":material/undo:",
                   on_click=lambda: ss.update(ps_change=False))

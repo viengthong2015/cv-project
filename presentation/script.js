@@ -7,20 +7,20 @@
   var TOPICS = {
     1:  { en: "Black-and-white images", lo: "ຮູບພາບຂາວດຳ", page: ["Lab › Basics", "ຫ້ອງທົດລອງ › ພື້ນຖານ"], star: false, slide: 6 },
     2:  { en: "Grayscale images", lo: "ຮູບພາບສີເທົາ", page: ["Lab › Basics · ORB/SIFT, template input", "ຫ້ອງທົດລອງ › ພື້ນຖານ · ຂໍ້ມູນເຂົ້າ ORB/SIFT"], star: true, slide: 6 },
-    3:  { en: "Image histograms", lo: "ຮິສໂຕແກຣມຂອງຮູບພາບ", page: ["Lab › Basics · Reference face", "ຫ້ອງທົດລອງ › ພື້ນຖານ · ໃບໜ້າອ້າງອີງ"], star: true, slide: 6 },
+    3:  { en: "Image histograms", lo: "ຮິສໂຕແກຣມຂອງຮູບພາບ", page: ["Lab › Basics · Reference face", "ຫ້ອງທົດລອງ › ພື້ນຖານ · ຂໍ້ມູນໃບໜ້າທັງໝົດ"], star: true, slide: 6 },
     4:  { en: "Thresholding", lo: "ການກຳນົດຄ່າເກນ", page: ["Lab › Enhancement", "ຫ້ອງທົດລອງ › ການປັບປຸງ"], star: false, slide: 7 },
     5:  { en: "Histogram equalization", lo: "ການປັບສົມດຸນຮິສໂຕແກຣມ", page: ["Lab › Enhancement · CLAHE in search", "ຫ້ອງທົດລອງ › ການປັບປຸງ · CLAHE ໃນການຄົ້ນຫາ"], star: true, slide: 7 },
     6:  { en: "Image filtering", lo: "ການກັ່ນຕອງຮູບພາບ", page: ["Lab › Enhancement · Gaussian denoise", "ຫ້ອງທົດລອງ › ການປັບປຸງ · Gaussian ໃນການຄົ້ນຫາ"], star: true, slide: 7 },
     7:  { en: "Morphological operations", lo: "ການດຳເນີນການທາງຮູບຮ່າງ", page: ["Lab › Morphology & Edges", "ຫ້ອງທົດລອງ › ຮູບຮ່າງ ແລະ ຂອບ"], star: false, slide: 7 },
     8:  { en: "Edge detection", lo: "ການກວດຫາຂອບ", page: ["Lab › Morphology & Edges", "ຫ້ອງທົດລອງ › ຮູບຮ່າງ ແລະ ຂອບ"], star: false, slide: 7 },
-    9:  { en: "Template matching", lo: "ການຈັບຄູ່ແມ່ແບບ", page: ["Lab › Features · Reference face", "ຫ້ອງທົດລອງ › ຈຸດເດັ່ນ · ໃບໜ້າອ້າງອີງ"], star: true, slide: 8 },
+    9:  { en: "Template matching", lo: "ການຈັບຄູ່ແມ່ແບບ", page: ["Lab › Features · Reference face", "ຫ້ອງທົດລອງ › ຈຸດເດັ່ນ · ຂໍ້ມູນໃບໜ້າທັງໝົດ"], star: true, slide: 8 },
     10: { en: "ORB and SIFT matching", lo: "ການຈັບຄູ່ ORB ແລະ SIFT", page: ["Lab › Features & Matching", "ຫ້ອງທົດລອງ › ຈຸດເດັ່ນ ແລະ ການຈັບຄູ່"], star: false, slide: 8 },
     11: { en: "Color models", lo: "ແບບຈຳລອງສີ", page: ["Lab › Basics · CLAHE on Y (YCrCb)", "ຫ້ອງທົດລອງ › ພື້ນຖານ · CLAHE ໃນຊ່ອງ Y"], star: true, slide: 6 },
     12: { en: "Corner interest points", lo: "ຈຸດມຸມທີ່ໜ້າສົນໃຈ", page: ["Lab › Features & Matching", "ຫ້ອງທົດລອງ › ຈຸດເດັ່ນ ແລະ ການຈັບຄູ່"], star: false, slide: 8 },
     13: { en: "Invariant feature detection", lo: "ການກວດຫາຈຸດເດັ່ນທີ່ບໍ່ປ່ຽນແປງ", page: ["Lab › Features (rotate / scale)", "ຫ້ອງທົດລອງ › ຈຸດເດັ່ນ (ໝຸນ / ຂະໜາດ)"], star: false, slide: 8 },
     14: { en: "Feature matching", lo: "ການຈັບຄູ່ຈຸດເດັ່ນ", page: ["Lab › Features (BFMatcher)", "ຫ້ອງທົດລອງ › ຈຸດເດັ່ນ (BFMatcher)"], star: false, slide: 8 },
     15: { en: "Video processing", lo: "ການປະມວນຜົນວິດີໂອ", page: ["Person Search · Lab › Video", "ຄົ້ນຫາບຸກຄົນ · ຫ້ອງທົດລອງ › ວິດີໂອ"], star: true, slide: 9 },
-    16: { en: "Object detection & recognition", lo: "ການກວດຫາ ແລະ ຈຳແນກວັດຖຸ", page: ["Reference Face · Person Search", "ໃບໜ້າອ້າງອີງ · ຄົ້ນຫາບຸກຄົນ"], star: true, slide: 9 }
+    16: { en: "Object detection & recognition", lo: "ການກວດຫາ ແລະ ຈຳແນກວັດຖຸ", page: ["Reference Face · Person Search", "ຂໍ້ມູນໃບໜ້າທັງໝົດ · ຄົ້ນຫາບຸກຄົນ"], star: true, slide: 9 }
   };
   var WORD = { en: "Topic", lo: "ບົດທີ" };
 
