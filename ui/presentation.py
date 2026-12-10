@@ -44,6 +44,12 @@ class _QuietHandler(SimpleHTTPRequestHandler):
         ".ttf": "font/ttf", ".md": "text/plain; charset=utf-8",
     }
 
+    def end_headers(self) -> None:
+        # The browser must ask every time whether a file changed (unchanged files get a cheap
+        # 304). Without this it may reuse an old script.js for hours after the slides are edited.
+        self.send_header("Cache-Control", "no-cache")
+        super().end_headers()
+
     def log_message(self, format: str, *args) -> None:  # noqa: A002 - signature from base class
         pass
 
@@ -126,7 +132,8 @@ def bundle_html(directory: Path = PRESENTATION_DIR) -> str:
     js = (d / "script.js").read_text(encoding="utf-8")
     html = (d / "index.html").read_text(encoding="utf-8")
     html = re.sub(r'<link[^>]*href="style\.css"[^>]*>', lambda _: f"<style>\n{css}\n</style>", html)
-    html = re.sub(r'<script src="script\.js"></script>', lambda _: f"<script>\n{js}\n</script>", html)
+    # script.js may carry ?v=N: a new N makes browsers fetch a script they cached before an edit
+    html = re.sub(r'<script src="script\.js(?:\?[^"]*)?"></script>', lambda _: f"<script>\n{js}\n</script>", html)
     return _inline_assets(html, d, r'src="((?:images|fonts)/[^"]+)"')
 
 

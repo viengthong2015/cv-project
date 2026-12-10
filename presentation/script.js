@@ -1,4 +1,5 @@
-/* Slides: arrows / Space / PageUp / PageDown / Home / End, F = fullscreen, L = Lao ↔ English.
+/* Slides: arrows / Space / PageUp / PageDown / Home / End, F = fullscreen, L = Lao ↔ English,
+   G = all slides (click one to jump to it, Esc closes).
    Works offline (double-click index.html) and from the app's local server. */
 (function () {
   "use strict";
@@ -113,9 +114,63 @@
     else if (document.exitFullscreen) { document.exitFullscreen(); }
   }
 
+  // ---------------------------------------------------------------- all slides: a grid of thumbnails (G)
+  var overview = null;
+  function buildOverview() {
+    overview = el("div", "overview");
+    overview.setAttribute("role", "dialog");
+    overview.setAttribute("aria-label", "All slides");
+    var head = el("div", "ov-head", "<span>" + both("All slides", "ສະໄລ້ທັງໝົດ") + "</span>");
+    var close = el("button", null, "✕");
+    close.type = "button";
+    close.setAttribute("aria-label", "Close (Esc)");
+    close.addEventListener("click", closeOverview);
+    head.appendChild(close);
+    var grid = el("div", "ov-grid");
+    slides.forEach(function (s, k) {
+      var item = el("button", "ov-item");
+      item.type = "button";
+      item.setAttribute("aria-label", "Slide " + (k + 1));
+      var thumb = el("div", "ov-thumb");
+      var copy = s.cloneNode(true);          // a live copy, so it follows the language switch
+      copy.classList.remove("active");
+      thumb.appendChild(copy);
+      var title = s.querySelector("h2, h1");
+      item.appendChild(thumb);
+      item.appendChild(el("span", "ov-cap", "<b>" + (k + 1) + "</b>" + (title ? title.innerHTML : "")));
+      item.addEventListener("click", function () { closeOverview(); show(k); });
+      grid.appendChild(item);
+    });
+    overview.appendChild(head);
+    overview.appendChild(grid);
+    document.body.appendChild(overview);
+  }
+  function scaleThumbs() {                     // thumbnails = the 1600×900 slides scaled to the grid cell
+    var t = overview && overview.querySelector(".ov-thumb");
+    if (t) overview.style.setProperty("--s", t.clientWidth / 1600);
+  }
+  function overviewOpen() { return !!overview && overview.classList.contains("open"); }
+  function openOverview() {
+    if (!overview) buildOverview();
+    overview.classList.add("open");
+    var items = overview.querySelectorAll(".ov-item");
+    Array.prototype.forEach.call(items, function (it, k) { it.classList.toggle("current", k === current); });
+    scaleThumbs();
+    items[current].focus();
+    items[current].scrollIntoView({ block: "nearest" });
+  }
+  function closeOverview() { if (overview) overview.classList.remove("open"); }
+  function toggleOverview() { if (overviewOpen()) closeOverview(); else openOverview(); }
+
   document.addEventListener("keydown", function (e) {
     if (e.ctrlKey || e.metaKey || e.altKey) return;
     var k = e.key;
+    if (overviewOpen()) {                      // Tab / Enter / Space work on the thumbnails
+      if (k === "Escape" || k === "g" || k === "G") { e.preventDefault(); closeOverview(); }
+      else if (k === "l" || k === "L") { toggleLang(); }
+      return;
+    }
+    if (k === "g" || k === "G") { openOverview(); return; }
     if (k === "ArrowRight" || k === "ArrowDown" || k === "PageDown" || k === " " || k === "Enter") { e.preventDefault(); show(current + 1); }
     else if (k === "ArrowLeft" || k === "ArrowUp" || k === "PageUp" || k === "Backspace") { e.preventDefault(); show(current - 1); }
     else if (k === "Home") { show(0); }
@@ -140,6 +195,7 @@
   if (ctl) {
     ctl.querySelector("[data-act=prev]").addEventListener("click", function () { show(current - 1); });
     ctl.querySelector("[data-act=next]").addEventListener("click", function () { show(current + 1); });
+    ctl.querySelector("[data-act=grid]").addEventListener("click", toggleOverview);
     ctl.querySelector("[data-act=lang]").addEventListener("click", toggleLang);
     ctl.querySelector("[data-act=full]").addEventListener("click", fullscreen);
   }
@@ -149,7 +205,7 @@
     var s = Math.min(window.innerWidth / 1600, window.innerHeight / 900);
     stage.style.transform = "translate(-50%, -50%) scale(" + s + ")";
   }
-  window.addEventListener("resize", fit);
+  window.addEventListener("resize", function () { fit(); if (overviewOpen()) scaleThumbs(); });
   fit();
   fromHash();
 })();

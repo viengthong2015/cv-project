@@ -34,13 +34,13 @@ def test_bundle_inlines_css_js_images_and_fonts(tmp_path: Path):
                                         "body { color: red; }", encoding="utf-8")
     (tmp_path / "script.js").write_text("var x = 1;", encoding="utf-8")
     (tmp_path / "index.html").write_text('<html><head><link rel="stylesheet" href="style.css"></head><body>'
-                                         '<img src="images/a.jpg"><script src="script.js"></script></body></html>',
+                                         '<img src="images/a.jpg"><script src="script.js?v=2"></script></body></html>',
                                          encoding="utf-8")
     html = presentation.bundle_html(tmp_path)
     assert "body { color: red; }" in html and "var x = 1;" in html
     assert 'src="data:image/jpeg;base64,' in html
     assert 'url("data:font/ttf;base64,' in html
-    for ref in ('href="style.css"', 'src="script.js"', 'src="images/', 'url("fonts/'):
+    for ref in ('href="style.css"', 'src="script.js', 'src="images/', 'url("fonts/'):
         assert ref not in html
 
 
@@ -48,7 +48,7 @@ def test_real_slides_bundle_needs_no_other_files():
     if not (presentation.PRESENTATION_DIR / "index.html").is_file():
         pytest.skip("presentation/index.html is missing")
     html = presentation.bundle_html()
-    assert 'href="style.css"' not in html and 'src="script.js"' not in html
+    assert 'href="style.css"' not in html and 'src="script.js' not in html
     assert not re.search(r'(src|href|url\()"?(images|fonts)/', html)
 
 
@@ -67,6 +67,20 @@ def test_server_serves_html_as_html(tmp_path: Path):
         with urllib.request.urlopen(f"http://127.0.0.1:{used}/index.html", timeout=5) as r:
             assert r.headers.get_content_type() == "text/html"
             assert b"slides" in r.read()
+    finally:
+        server.shutdown()
+        server.server_close()
+
+
+def test_server_makes_browser_check_for_edited_files(tmp_path: Path):
+    """Without this a browser can keep running an old script.js for a day after the slides change
+    (the new button shows, but its click code is the old one)."""
+    (tmp_path / "script.js").write_text("var x = 1;", encoding="utf-8")
+    port = _free_port()
+    server, used = presentation.start_static_server(tmp_path, start_port=port)
+    try:
+        with urllib.request.urlopen(f"http://127.0.0.1:{used}/script.js", timeout=5) as r:
+            assert "no-cache" in (r.headers.get("Cache-Control") or "")
     finally:
         server.shutdown()
         server.server_close()

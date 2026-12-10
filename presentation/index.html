@@ -13,7 +13,6 @@
 
     <!-- ============================================================ 1. Title -->
     <section class="slide s-title">
-      <div class="badges"></div>
       <div class="box">
         <span class="tag">1</span>
         <h1><span class="en">Multi-Video Face Search System</span><span class="lo">ລະບົບຄົ້ນຫາໃບໜ້າໃນຫຼາຍວິດີໂອ</span>
@@ -47,9 +46,68 @@
             Computer Vision</span></span><span class="num"></span></div>
     </section>
 
-    <!-- ============================================================ 2. Problem & objectives -->
+    <!-- ============================================================ 2. Presentation overview -->
+    <!-- One card per slide: number, title (same as the slide) and what it covers. Clicking a card opens that slide
+         (data-goto = slide number; change the numbers if slides are added, removed or moved). -->
     <section class="slide">
-      <div class="badges" data-topics="15,16" data-star="15,16"></div>
+      <h2><span class="en">Presentation overview</span><span class="lo">ພາບລວມການນຳສະເໜີ</span></h2>
+      <p class="lead"><span class="en">10 slides in 3 parts – click a topic to go to that slide.</span><span class="lo">10
+          ສະໄລ້ ໃນ 3 ພາກ – ກົດທີ່ຫົວຂໍ້ ເພື່ອໄປຫາສະໄລ້ນັ້ນ.</span></p>
+      <div class="agenda">
+        <div class="part">
+          <div class="part-h"><span class="en">Part 1</span><span class="lo">ພາກທີ 1</span><b><span class="en">Introduction</span><span
+                class="lo">ບົດນຳ</span></b></div>
+          <div class="items">
+            <a href="#3" data-goto="3"><span class="tag">3</span><b class="t"><span class="en">Problem &amp; objectives</span><span
+                  class="lo">ບັນຫາ ແລະ ຈຸດປະສົງ</span></b><span class="d"><span class="en">Why searching many videos by hand is slow, and the 4 goals of the app.</span><span
+                  class="lo">ເປັນຫຍັງການຊອກຫາໃນຫຼາຍວິດີໂອດ້ວຍຕາຈຶ່ງຊ້າ ແລະ 4 ຈຸດປະສົງຂອງແອັບ.</span></span></a>
+            <a href="#4" data-goto="4"><span class="tag">4</span><b class="t"><span class="en">Technologies &amp; models</span><span
+                  class="lo">ເຕັກໂນໂລຊີ ແລະ ແບບຈຳລອງ</span></b><span class="d"><span class="en">Python, OpenCV, Streamlit, NumPy, Pandas; YuNet finds faces, SFace recognises them.</span><span
+                  class="lo">Python, OpenCV, Streamlit, NumPy, Pandas; YuNet ກວດຫາໃບໜ້າ, SFace ຈຳແນກໃບໜ້າ.</span></span></a>
+          </div>
+        </div>
+        <div class="part">
+          <div class="part-h"><span class="en">Part 2</span><span class="lo">ພາກທີ 2</span><b><span class="en">App walkthrough</span><span
+                class="lo">ຂັ້ນຕອນການໃຊ້ແອັບ</span></b></div>
+          <div class="items">
+            <a href="#5" data-goto="5"><span class="tag">5</span><b class="t"><span class="en">App flow</span><span
+                  class="lo">ຂັ້ນຕອນຂອງ app</span></b><span class="d"><span class="en">Home page: menu, language, summary cards and the 5 steps.</span><span
+                  class="lo">ໜ້າຫຼັກ: ເມນູ, ພາສາ, ບັດສະຫຼຸບ ແລະ 5 ຂັ້ນຕອນ.</span></span></a>
+            <a href="#6" data-goto="6"><span class="tag">6</span><b class="t"><span class="en">Image data (Reference Face)</span><span
+                  class="lo">ຂໍ້ມູນຮູບພາບ (ໃບໜ້າອ້າງອີງ)</span></b><span class="d"><span class="en">Register a person from a photo: Face ID and 128-number embedding.</span><span
+                  class="lo">ລົງທະບຽນບຸກຄົນຈາກຮູບ: Face ID ແລະ embedding 128 ຕົວເລກ.</span></span></a>
+            <a href="#7" data-goto="7"><span class="tag">7</span><b class="t"><span class="en">Video library</span><span
+                  class="lo">ຄັງວິດີໂອ</span></b><span class="d"><span class="en">Add MP4 / AVI videos with date, Unit ID and place on the map.</span><span
+                  class="lo">ເພີ່ມວິດີໂອ MP4 / AVI ພ້ອມວັນທີ, ລະຫັດໜ່ວຍ ແລະ ສະຖານທີ່.</span></span></a>
+            <a href="#8" data-goto="8"><span class="tag">8</span><b class="t"><span class="en">Person search</span><span
+                  class="lo">ການຄົ້ນຫາບຸກຄົນ</span></b><span class="d"><span class="en">Choose the person, tick the videos, press Search.</span><span
+                  class="lo">ເລືອກບຸກຄົນ, ໝາຍເລືອກວິດີໂອ, ກົດ ຄົ້ນຫາ.</span></span></a>
+            <a href="#9" data-goto="9"><span class="tag">9</span><b class="t"><span class="en">Results</span><span
+                  class="lo">ຜົນໄດ້ຮັບ</span></b><span class="d"><span class="en">Every match with time, frame and match %; review and CSV export.</span><span
+                  class="lo">ທຸກຜົນທີ່ພົບ ພ້ອມເວລາ, ເຟຣມ ແລະ % ຄວາມຄ້າຍຄື; ກວດສອບ ແລະ ສົ່ງອອກ CSV.</span></span></a>
+          </div>
+        </div>
+        <div class="part">
+          <div class="part-h"><span class="en">Part 3</span><span class="lo">ພາກທີ 3</span><b><span class="en">Results &amp; wrap-up</span><span
+                class="lo">ຜົນຮັບ ແລະ ສະຫຼຸບ</span></b></div>
+          <div class="items">
+            <a href="#10" data-goto="10"><span class="tag">10</span><b class="t"><span class="en">Demo &amp; results</span><span
+                  class="lo">ສາທິດ ແລະ ຜົນຮັບ</span></b><span class="d"><span class="en">The app in Lao and English, measured speed, Precision / Recall / F1.</span><span
+                  class="lo">ແອັບພາສາລາວ ແລະ ອັງກິດ, ຄວາມໄວທີ່ວັດໄດ້, Precision / Recall / F1.</span></span></a>
+            <a href="#11" data-goto="11"><span class="tag">11</span><b class="t"><span class="en">Limitations &amp; future work</span><span
+                  class="lo">ຂໍ້ຈຳກັດ ແລະ ວຽກໃນອະນາຄົດ</span></b><span class="d"><span class="en">Dark scenes, side views and small faces; privacy measures; next steps.</span><span
+                  class="lo">ບ່ອນມືດ, ໃບໜ້າຂ້າງ ແລະ ໃບໜ້ານ້ອຍ; ມາດຕະການຄວາມເປັນສ່ວນຕົວ; ວຽກຕໍ່ໄປ.</span></span></a>
+            <a href="#12" data-goto="12"><span class="tag">12</span><b class="t"><span class="en">Conclusion</span><span
+                  class="lo">ສະຫຼຸບ</span></b><span class="d"><span class="en">What the project achieved and what I learned; questions.</span><span
+                  class="lo">ສິ່ງທີ່ໂຄງການເຮັດໄດ້ ແລະ ສິ່ງທີ່ໄດ້ຮຽນຮູ້; ຖາມ-ຕອບ.</span></span></a>
+          </div>
+        </div>
+      </div>
+      <div class="foot"><span>Multi-Video Face Search</span><span class="num"></span></div>
+    </section>
+
+    <!-- ============================================================ 3. Problem & objectives -->
+    <section class="slide">
       <h2><span class="en">Problem &amp; objectives</span><span class="lo">ບັນຫາ ແລະ ຈຸດປະສົງ</span></h2>
       <div class="cols cols-2" style="margin-top:44px">
         <div>
@@ -84,77 +142,8 @@
       <div class="foot"><span>Multi-Video Face Search</span><span class="num"></span></div>
     </section>
 
-    <!-- ============================================================ 3. Workflow -->
-    <section class="slide">
-      <div class="badges" data-topics="15,16" data-star="15,16"></div>
-      <h2><span class="en">System workflow</span><span class="lo">ຂັ້ນຕອນການເຮັດວຽກຂອງລະບົບ</span></h2>
-      <p class="lead"><span class="en">From one photo to a list of matches in every video.</span><span
-          class="lo">ຈາກຮູບດຽວ ໄປສູ່ລາຍການຜົນທີ່ພົບໃນທຸກວິດີໂອ.</span></p>
-      <div class="flow">
-        <div class="step">
-          <div class="card"><span class="tag">1</span>
-            <b><span class="en">Photo</span><span class="lo">ຮູບພາບ</span></b>
-            <p><span class="en">Upload a JPG/PNG with the person.</span><span class="lo">ອັບໂຫຼດ JPG/PNG
-                ທີ່ມີຄົນນັ້ນ.</span></p>
-            <div class="mini"><span>16</span></div>
-          </div>
-        </div>
-        <div class="step">
-          <div class="card"><span class="tag">2</span>
-            <b><span class="en">Detect faces</span><span class="lo">ກວດຫາໃບໜ້າ</span></b>
-            <p><span class="en">YuNet: box + 5 landmarks.</span><span class="lo">YuNet: ກອບ + 5 ຈຸດສຳຄັນ.</span></p>
-            <div class="mini"><span class="star">★ 16</span><span class="star">★ 3</span><span class="star">★ 9</span>
-            </div>
-          </div>
-        </div>
-        <div class="step">
-          <div class="card"><span class="tag">3</span>
-            <b><span class="en">Select target</span><span class="lo">ເລືອກເປົ້າໝາຍ</span></b>
-            <p><span class="en">SFace: aligned face → 128 numbers.</span><span class="lo">SFace: ໃບໜ້າຈັດແນວ → 128
-                ຕົວເລກ.</span></p>
-            <div class="mini"><span class="star">★ 16</span></div>
-          </div>
-        </div>
-        <div class="step">
-          <div class="card"><span class="tag">4</span>
-            <b><span class="en">Videos</span><span class="lo">ວິດີໂອ</span></b>
-            <p><span class="en">Every N-th frame, resize, Gaussian, CLAHE on Y.</span><span class="lo">ທຸກໆ N ເຟຣມ,
-                ຫຍໍ້, Gaussian, CLAHE ໃນ Y.</span></p>
-            <div class="mini"><span class="star">★ 15</span><span class="star">★ 6</span><span class="star">★
-                5</span><span class="star">★ 11</span></div>
-          </div>
-        </div>
-        <div class="step">
-          <div class="card"><span class="tag">5</span>
-            <b><span class="en">Match</span><span class="lo">ຈັບຄູ່</span></b>
-            <p><span class="en">Cosine similarity with the target → match %.</span><span class="lo">Cosine similarity
-                ກັບເປົ້າໝາຍ → % ຄວາມຄ້າຍຄື.</span></p>
-            <div class="mini"><span class="star">★ 16</span></div>
-          </div>
-        </div>
-        <div class="step">
-          <div class="card"><span class="tag">6</span>
-            <b><span class="en">Results</span><span class="lo">ຜົນຮັບ</span></b>
-            <p><span class="en">Video, time, snapshot, score; grouped appearances.</span><span class="lo">ວິດີໂອ, ເວລາ,
-                ພາບຖ່າຍ, ຄະແນນ; ຈັດກຸ່ມການປາກົດ.</span></p>
-            <div class="mini"><span class="star">★ 15</span></div>
-          </div>
-        </div>
-      </div>
-      <div class="under">
-        <div class="note"><span class="en">Numbers under each step = course topics used there. ★ = used in the real
-            search, not only in the Lab.</span><span class="lo">ຕົວເລກໃຕ້ແຕ່ລະຂັ້ນ = ບົດຮຽນທີ່ໃຊ້. ★ = ໃຊ້ໃນການຄົ້ນຫາແທ້
-            ບໍ່ແມ່ນສະເພາະໃນຫ້ອງທົດລອງ.</span></div>
-        <div class="note"><span class="en">Everything runs locally: no image, video or embedding leaves the
-            computer.</span><span class="lo">ທຸກຢ່າງເຮັດວຽກໃນເຄື່ອງ: ບໍ່ມີຮູບ, ວິດີໂອ ຫຼື embedding
-            ອອກຈາກຄອມພິວເຕີ.</span></div>
-      </div>
-      <div class="foot"><span>Multi-Video Face Search</span><span class="num"></span></div>
-    </section>
-
     <!-- ============================================================ 4. Technologies & models -->
     <section class="slide">
-      <div class="badges" data-topics="16" data-star="16"></div>
       <h2><span class="en">Technologies &amp; models</span><span class="lo">ເຕັກໂນໂລຊີ ແລະ ແບບຈຳລອງ</span></h2>
       <div class="tech">
         <div><b>Python 3.10+</b>
@@ -206,232 +195,261 @@
             OpenCV Zoo (ລິຂະສິດເປີດ)</span></span><span class="num"></span></div>
     </section>
 
-    <!-- ============================================================ 5. Coverage map -->
-    <section class="slide">
-      <div class="badges" data-range="1"></div>
-      <h2><span class="en">Course topic coverage map</span><span class="lo">ແຜນທີ່ບົດຮຽນຂອງວິຊາ</span></h2>
-      <div class="map"></div>
-      <p class="legend"><span class="en">★ = used in the real face-search pipeline. Click a topic to jump to its
-          slide.</span><span class="lo">★ = ໃຊ້ໃນຂັ້ນຕອນຄົ້ນຫາໃບໜ້າແທ້. ກົດບົດຮຽນເພື່ອໄປທີ່ສະໄລ້ຂອງມັນ.</span></p>
-      <div class="foot"><span>Multi-Video Face Search</span><span class="num"></span></div>
-    </section>
+    <!-- ============================================================ 5–9. App walkthrough (5 steps) -->
+    <!-- Screenshots: presentation/images/walk_*_lo.jpg / walk_*_en.jpg (the L key switches them with the text).
+         The numbers 1, 2, 3 … in each screenshot match the numbered list next to it. -->
 
-    <!-- ============================================================ 6. Image basics & color (1, 2, 3, 11) -->
-    <section class="slide">
-      <div class="badges" data-topics="1,2,3,11" data-star="2,3,11"></div>
-      <h2><span class="en">Image basics &amp; color</span><span class="lo">ພື້ນຖານຮູບພາບ ແລະ ສີ</span></h2>
-      <div class="lessons n4">
-        <div class="lesson">
-          <figure class="frame"><img src="images/v_bw.jpg" alt="Original and black-and-white result"></figure>
-          <h3><span class="tag">1</span><span class="en">Black-and-white</span><span class="lo">ຮູບຂາວດຳ</span></h3>
-          <p class="what"><span class="en">Every pixel becomes 0 or 255 by comparing with T.</span><span
-              class="lo">ທຸກພິກເຊວກາຍເປັນ 0 ຫຼື 255 ໂດຍທຽບກັບ T.</span></p>
-          <span class="formula">g = 255 if f &gt; T, else 0</span>
-          <p class="use"><b><span class="en">In the app:</span><span class="lo">ໃນແອັບ:</span></b> <span class="en">Lab
-              › Basics, threshold slider.</span><span class="lo">ຫ້ອງທົດລອງ › ພື້ນຖານ, ແຖບປັບ T.</span></p>
+    <!-- ============================================================ 5. Walkthrough 1: Home -->
+    <section class="slide walk-slide">
+      <h2><span class="en">App flow</span><span class="lo">ຂັ້ນຕອນຂອງ app</span></h2>
+      <div class="walk-track">
+        <span class="now"><b>1</b><span class="en">Home</span><span class="lo">ໜ້າຫຼັກ</span></span>
+        <span><b>2</b><span class="en">Reference Face</span><span class="lo">ຂໍ້ມູນໃບໜ້າ</span></span>
+        <span><b>3</b><span class="en">Video library</span><span class="lo">ຄັງວິດີໂອ</span></span>
+        <span><b>4</b><span class="en">Person Search</span><span class="lo">ຄົ້ນຫາບຸກຄົນ</span></span>
+        <span><b>5</b><span class="en">Results</span><span class="lo">ຜົນຮັບ</span></span>
+      </div>
+      <p class="walk-lead"><span class="en">The start page tells what the app does, shows the last search at a glance and
+          the path through the app.</span><span class="lo">ໜ້າທຳອິດບອກວ່າແອັບເຮັດຫຍັງ, ສະແດງສະຫຼຸບການຄົ້ນຫາຄັ້ງຫຼ້າສຸດ
+          ແລະ ເສັ້ນທາງການໃຊ້ງານແອັບ.</span></p>
+      <div class="walk">
+        <div class="walk-main">
+          <figure class="frame"><img class="lo" src="images/walk_home_lo.jpg" alt="Home page in Lao with numbered parts"><img
+              class="en" src="images/walk_home_en.jpg" alt="Home page in English with numbered parts"></figure>
         </div>
-        <div class="lesson">
-          <figure class="frame"><img src="images/v_gray.jpg" alt="Original and grayscale result"></figure>
-          <h3><span class="tag">2</span><span class="en">Grayscale ★</span><span class="lo">ສີເທົາ ★</span></h3>
-          <p class="what"><span class="en">One brightness value per pixel; green weighs most.</span><span
-              class="lo">ຄ່າຄວາມສະຫວ່າງດຽວຕໍ່ພິກເຊວ; ສີຂຽວມີນ້ຳໜັກຫຼາຍສຸດ.</span></p>
-          <span class="formula">Y = 0.299R + 0.587G + 0.114B</span>
-          <p class="use"><b><span class="en">In the app:</span><span class="lo">ໃນແອັບ:</span></b> <span
-              class="en">input for ORB/SIFT and template matching.</span><span class="lo">ຂໍ້ມູນເຂົ້າຂອງ ORB/SIFT ແລະ
-              template matching.</span></p>
-        </div>
-        <div class="lesson">
-          <figure class="frame"><img src="images/lab_hist.jpg" alt="Grayscale and RGB histograms"></figure>
-          <h3><span class="tag">3</span><span class="en">Histograms ★</span><span class="lo">ຮິສໂຕແກຣມ ★</span></h3>
-          <p class="what"><span class="en">Counts pixels per gray level (0–255).</span><span
-              class="lo">ນັບພິກເຊວໃນແຕ່ລະລະດັບສີເທົາ (0–255).</span></p>
-          <span class="formula">h(k) = #{ f(x,y) = k } · <span class="fn">cv2.calcHist</span></span>
-          <p class="use"><b><span class="en">In the app:</span><span class="lo">ໃນແອັບ:</span></b> <span class="en">face
-              histogram before / after CLAHE.</span><span class="lo">ຮິສໂຕແກຣມໃບໜ້າ ກ່ອນ / ຫຼັງ CLAHE.</span></p>
-        </div>
-        <div class="lesson">
-          <figure class="frame"><img src="images/lab_ycrcb.jpg" alt="Y, Cr and Cb channels"></figure>
-          <h3><span class="tag">11</span><span class="en">Color models ★</span><span class="lo">ແບບຈຳລອງສີ ★</span></h3>
-          <p class="what"><span class="en">RGB, HSV, YCrCb: YCrCb splits brightness Y from color.</span><span
-              class="lo">RGB, HSV, YCrCb: YCrCb ແຍກຄວາມສະຫວ່າງ Y ອອກຈາກສີ.</span></p>
-          <span class="formula"><span class="fn">cv2.cvtColor(img, COLOR_BGR2YCrCb)</span></span>
-          <p class="use"><b><span class="en">In the app:</span><span class="lo">ໃນແອັບ:</span></b> <span
-              class="en">CLAHE only on Y, so colors stay natural.</span><span class="lo">CLAHE ໃຊ້ສະເພາະ Y,
-              ສີຈຶ່ງເປັນທຳມະຊາດ.</span></p>
+        <div class="walk-side">
+          <ol class="callouts">
+            <li><span class="dot">1</span><span><b><span class="en">Menu</span><span class="lo">ເມນູ</span></b> –
+                <span class="en">the pages in working order: Reference Face → Video library → Person Search → Results
+                  (+ Dashboard and CV Lab).</span><span class="lo">ໜ້າຕ່າງໆລຽງຕາມລຳດັບການເຮັດວຽກ: ໃບໜ້າອ້າງອີງ →
+                  ຄັງວິດີໂອ → ຄົ້ນຫາບຸກຄົນ → ຜົນຮັບ (+ ແຜງສະຫຼຸບຜົນ ແລະ ຫ້ອງທົດລອງ CV).</span></span></li>
+            <li><span class="dot">2</span><span><b><span class="en">Language</span><span class="lo">ພາສາ</span></b> –
+                <span class="en">every label in Lao or English.</span><span class="lo">ທຸກຂໍ້ຄວາມເປັນພາສາລາວ ຫຼື
+                  ອັງກິດ.</span></span></li>
+            <li><span class="dot">3</span><span><b><span class="en">Summary cards</span><span
+                    class="lo">ບັດສະຫຼຸບ</span></b> – <span class="en">last search: videos processed, faces detected,
+                  accepted matches and processing time.</span><span class="lo">ການຄົ້ນຫາຫຼ້າສຸດ: ຈຳນວນວິດີໂອ,
+                  ໃບໜ້າທີ່ກວດພົບ, ຜົນທີ່ຍອມຮັບ ແລະ ເວລາປະມວນຜົນ.</span></span></li>
+            <li><span class="dot">4</span><span><b><span class="en">How to use</span><span
+                    class="lo">ວິທີໃຊ້ງານ</span></b> – <span class="en">5 steps, from registering a person to checking
+                  the results. The next slides follow them.</span><span class="lo">5 ຂັ້ນຕອນ ຕັ້ງແຕ່ລົງທະບຽນບຸກຄົນ
+                  ຈົນເຖິງກວດສອບຜົນ. <span class="nw">ສະໄລ້</span>ຕໍ່ໄປຈະໄປຕາມຂັ້ນຕອນນີ້.</span></span></li>
+          </ol>
+          <div class="behind"><b><span class="en">Behind the screen:</span><span class="lo">ເບື້ອງຫຼັງ:</span></b>
+            <span class="en">the cards are read from <span class="fn">data/results/summary.json</span>, which every
+              search writes when it ends.</span><span class="lo">ຕົວເລກໃນບັດອ່ານຈາກ <span
+                class="fn">data/results/summary.json</span> ທີ່ບັນທຶກໄວ້ທຸກຄັ້ງທີ່ຄົ້ນຫາສຳເລັດ.</span></div>
         </div>
       </div>
-      <div class="foot"><span><span class="en">Screenshots: CV Lab of the app (original | result)</span><span
-            class="lo">ພາບໜ້າຈໍ: ຫ້ອງທົດລອງ CV ຂອງແອັບ (ຕົ້ນສະບັບ | ຜົນຮັບ)</span></span><span class="num"></span></div>
+      <div class="foot"><span><span class="en">App walkthrough · screenshots of the real app</span><span
+            class="lo">ຂັ້ນຕອນການໃຊ້ແອັບ · ພາບໜ້າຈໍຈາກແອັບແທ້</span></span><span class="num"></span></div>
     </section>
 
-    <!-- ============================================================ 7. Enhancement (4–8) -->
-    <section class="slide">
-      <div class="badges" data-topics="4,5,6,7,8" data-star="5,6"></div>
-      <h2><span class="en">Image enhancement</span><span class="lo">ການປັບປຸງຮູບພາບ</span></h2>
-      <div class="lessons n5">
-        <div class="lesson">
-          <figure class="frame"><img src="images/v_otsu.jpg" alt="Otsu threshold"></figure>
-          <h3><span class="tag">4</span><span class="en">Thresholding</span><span class="lo">ຄ່າເກນ</span></h3>
-          <p class="what"><span class="en">Otsu picks the T that best separates two classes.</span><span class="lo">Otsu
-              ເລືອກ T ທີ່ແຍກສອງກຸ່ມໄດ້ດີທີ່ສຸດ.</span></p>
-          <span class="formula">σ<sub>b</sub>²(t) = ω<sub>0</sub>ω<sub>1</sub>(μ<sub>0</sub>−μ<sub>1</sub>)²</span>
-          <p class="use"><b><span class="en">App:</span><span class="lo">ແອັບ:</span></b> <span class="en">binary /
-              inverse / Otsu / adaptive (T = 110 here).</span><span class="lo">binary / ກັບກັນ / Otsu / adaptive (ນີ້ T
-              = 110).</span></p>
+    <!-- ============================================================ 6. Walkthrough 2: Reference Face -->
+    <section class="slide walk-slide">
+      <h2><span class="en">Image data (Reference Face)</span><span class="lo">ຂໍ້ມູນຮູບພາບ (ໃບໜ້າອ້າງອີງ)</span></h2>
+      <div class="walk-track">
+        <span class="done"><b>1</b><span class="en">Home</span><span class="lo">ໜ້າຫຼັກ</span></span>
+        <span class="now"><b>2</b><span class="en">Reference Face</span><span class="lo">ໃບໜ້າອ້າງອີງ</span></span>
+        <span><b>3</b><span class="en">Video library</span><span class="lo">ຄັງວິດີໂອ</span></span>
+        <span><b>4</b><span class="en">Person Search</span><span class="lo">ຄົ້ນຫາບຸກຄົນ</span></span>
+        <span><b>5</b><span class="en">Results</span><span class="lo">ຜົນຮັບ</span></span>
+      </div>
+      <p class="walk-lead"><span class="en">Register the person to look for once: the face is stored with a Face ID and can
+          be searched again at any time.</span><span class="lo">ລົງທະບຽນບຸກຄົນທີ່ຕ້ອງການຊອກຫາຄັ້ງດຽວ: ໃບໜ້າຈະຖືກເກັບໄວ້ພ້ອມ
+          Face ID ແລະ ຄົ້ນຫາຄືນໄດ້ທຸກເວລາ.</span></p>
+      <div class="walk">
+        <div class="walk-main">
+          <figure class="frame"><img class="lo" src="images/walk_ref_detect_lo.jpg"
+              alt="Register dialog: classroom photo with 7 numbered face boxes"><img class="en"
+              src="images/walk_ref_detect_en.jpg" alt="Register dialog: classroom photo with 7 numbered face boxes">
+          </figure>
         </div>
-        <div class="lesson">
-          <figure class="frame"><img src="images/v_clahe.jpg" alt="Global equalization vs CLAHE"></figure>
-          <h3><span class="tag">5</span><span class="en">Equalization ★</span><span class="lo">ປັບສົມດຸນ ★</span></h3>
-          <p class="what"><span class="en">Spreads gray levels; CLAHE works per tile.</span><span
-              class="lo">ກະຈາຍລະດັບສີເທົາ; CLAHE ເຮັດເປັນຊ່ອງໆ.</span></p>
-          <span class="formula">s<sub>k</sub> = (L−1) Σ<sub>j≤k</sub> p(r<sub>j</sub>)</span>
-          <p class="use"><b><span class="en">Pipeline:</span><span class="lo">ລະບົບ:</span></b> <span
-              class="en">optional CLAHE on Y for poor lighting.</span><span class="lo">ຕົວເລືອກ CLAHE ໃນ Y
-              ເມື່ອແສງບໍ່ດີ.</span></p>
-        </div>
-        <div class="lesson">
-          <figure class="frame"><img src="images/v_median.jpg" alt="Noisy input and filtered result"></figure>
-          <h3><span class="tag">6</span><span class="en">Filtering ★</span><span class="lo">ການກັ່ນຕອງ ★</span></h3>
-          <p class="what"><span class="en">Mean, Gaussian, median; here median removes salt-and-pepper.</span><span
-              class="lo">Mean, Gaussian, median; ນີ້ median ລຶບຈຸດເກືອ-ພິກໄທ.</span></p>
-          <span class="formula">G = e<sup>−(x²+y²)/2σ²</sup> / 2πσ²</span>
-          <p class="use"><b><span class="en">Pipeline:</span><span class="lo">ລະບົບ:</span></b> <span
-              class="en">optional 5×5 Gaussian denoise.</span><span class="lo">ຕົວເລືອກ Gaussian 5×5
-              ຫຼຸດສັນຍານລົບກວນ.</span></p>
-        </div>
-        <div class="lesson">
-          <figure class="frame"><img src="images/v_open.jpg" alt="Binary image and opening"></figure>
-          <h3><span class="tag">7</span><span class="en">Morphology</span><span class="lo">ຮູບຮ່າງ</span></h3>
-          <p class="what"><span class="en">Erode, dilate; opening removes small specks.</span><span class="lo">Erode,
-              dilate; opening ລຶບຈຸດນ້ອຍໆ.</span></p>
-          <span class="formula">A ∘ B = (A ⊖ B) ⊕ B</span>
-          <p class="use"><b><span class="en">App:</span><span class="lo">ແອັບ:</span></b> <span class="en">Lab, on the
-              Otsu binary image.</span><span class="lo">ຫ້ອງທົດລອງ, ເທິງຮູບ binary ຂອງ Otsu.</span></p>
-        </div>
-        <div class="lesson">
-          <figure class="frame"><img src="images/v_canny.jpg" alt="Canny edges"></figure>
-          <h3><span class="tag">8</span><span class="en">Edges</span><span class="lo">ຂອບ</span></h3>
-          <p class="what"><span class="en">Canny: gradient, thin edges, two thresholds.</span><span class="lo">Canny:
-              gradient, ຂອບບາງ, ສອງຄ່າເກນ.</span></p>
-          <span class="formula">G = √(G<sub>x</sub>² + G<sub>y</sub>²)</span>
-          <p class="use"><b><span class="en">App:</span><span class="lo">ແອັບ:</span></b> <span class="en">Sobel x/y,
-              Laplacian, Canny; Lab + Video tab.</span><span class="lo">Sobel x/y, Laplacian, Canny; ຫ້ອງທົດລອງ +
-              ວິດີໂອ.</span></p>
+        <div class="walk-side">
+          <ol class="callouts">
+            <li><span class="dot">1</span><span class="en"><b>Register new person</b> opens the form.</span><span
+                class="lo">ກົດ <b>ລົງທະບຽນບຸກຄົນໃໝ່</b> ເພື່ອເປີດຟອມ.</span></li>
+            <li><span class="dot">2</span><span class="en">Upload a photo (JPG, PNG, WEBP, BMP) with one or many
+                people.</span><span class="lo">ອັບໂຫຼດຮູບ (JPG, PNG, WEBP, BMP) ທີ່ມີຄົນດຽວ ຫຼື ຫຼາຍຄົນ.</span></li>
+            <li><span class="dot">3</span><span class="en"><b>YuNet</b> finds every face: numbered box, score and 5
+                landmarks (eyes, nose, mouth corners).</span><span class="lo"><b>YuNet</b> ຊອກຫາທຸກໃບໜ້າ: ກອບມີໝາຍເລກ,
+                ຄະແນນ ແລະ 5 ຈຸດສຳຄັນ (ຕາ, ດັງ, ມຸມປາກ).</span></li>
+            <li><span class="dot">4</span><span class="en">Choose the target face, then add name, birth date, gender,
+                nationality and address (optional).</span><span class="lo">ເລືອກໃບໜ້າເປົ້າໝາຍ ແລ້ວເພີ່ມຊື່, ວັນເກີດ, ເພດ,
+                ສັນຊາດ ແລະ ທີ່ຢູ່ <span class="nw">(ບໍ່ບັງຄັບ)</span>.</span></li>
+            <li><span class="dot">5</span><span class="en">Saved as a card with a <b>Face ID</b> (F-0001, …). ⋮ = view,
+                details, search, add photo, delete.</span><span class="lo">ບັນທຶກເປັນບັດພ້ອມ <b>Face ID</b> (F-0001, …).
+                ⋮ = ເບິ່ງ, ລາຍລະອຽດ, ຄົ້ນຫາ, ເພີ່ມຮູບ, ລຶບ.</span></li>
+          </ol>
+          <figure class="frame small"><img class="lo" src="images/walk_ref_grid_lo.jpg"
+              alt="Registered people as cards with Face ID"><img class="en" src="images/walk_ref_grid_en.jpg"
+              alt="Registered people as cards with Face ID"></figure>
+          <div class="behind"><b><span class="en">Behind the screen:</span><span class="lo">ເບື້ອງຫຼັງ:</span></b>
+            <span class="en">SFace aligns the face to 112×112 with the 5 landmarks and turns it into 128 numbers
+              (embedding), kept in <span class="fn">data/faces/faces.json</span>.</span><span class="lo">SFace
+              ຈັດແນວໃບໜ້າເປັນ 112×112 ດ້ວຍ 5 ຈຸດສຳຄັນ ແລ້ວປ່ຽນເປັນ 128 ຕົວເລກ (embedding) ເກັບໄວ້ໃນ <span
+                class="fn">data/faces/faces.json</span>.</span></div>
         </div>
       </div>
-      <div class="foot"><span><span class="en">Screenshots: CV Lab › Enhancement, Morphology &amp; Edges</span><span
-            class="lo">ພາບໜ້າຈໍ: ຫ້ອງທົດລອງ › ການປັບປຸງ, ຮູບຮ່າງ ແລະ ຂອບ</span></span><span class="num"></span></div>
+      <div class="foot"><span><span class="en">App walkthrough · screenshots of the real app</span><span
+            class="lo">ຂັ້ນຕອນການໃຊ້ແອັບ · ພາບໜ້າຈໍຈາກແອັບແທ້</span></span><span class="num"></span></div>
     </section>
 
-    <!-- ============================================================ 8. Features & matching (9, 10, 12, 13, 14) -->
-    <section class="slide">
-      <div class="badges" data-topics="9,10,12,13,14" data-star="9"></div>
-      <h2><span class="en">Features &amp; matching</span><span class="lo">ຈຸດເດັ່ນ ແລະ ການຈັບຄູ່</span></h2>
-      <div class="lessons n5">
-        <div class="lesson">
-          <figure class="frame"><img src="images/v_template.jpg" alt="Template matching"></figure>
-          <h3><span class="tag">9</span><span class="en">Template ★</span><span class="lo">ແມ່ແບບ ★</span></h3>
-          <p class="what"><span class="en">Slide a template; the best score gives the location.</span><span
-              class="lo">ເລື່ອນແມ່ແບບ; ຄະແນນດີສຸດບອກຕຳແໜ່ງ.</span></p>
-          <span class="formula"><span class="fn">cv2.matchTemplate</span></span>
-          <p class="use"><b><span class="en">Pipeline:</span><span class="lo">ລະບົບ:</span></b> <span class="en">finds
-              the chosen face crop in the reference photo.</span><span class="lo">ຊອກຫາໃບໜ້າທີ່ເລືອກ
-              ໃນຮູບອ້າງອີງ.</span></p>
+    <!-- ============================================================ 7. Walkthrough 3: Video library -->
+    <section class="slide walk-slide">
+      <h2><span class="en">Video library</span><span class="lo">ຄັງວິດີໂອ</span></h2>
+      <div class="walk-track">
+        <span class="done"><b>1</b><span class="en">Home</span><span class="lo">ໜ້າຫຼັກ</span></span>
+        <span class="done"><b>2</b><span class="en">Reference Face</span><span class="lo">ໃບໜ້າອ້າງອີງ</span></span>
+        <span class="now"><b>3</b><span class="en">Video library</span><span class="lo">ຄັງວິດີໂອ</span></span>
+        <span><b>4</b><span class="en">Person Search</span><span class="lo">ຄົ້ນຫາບຸກຄົນ</span></span>
+        <span><b>5</b><span class="en">Results</span><span class="lo">ຜົນຮັບ</span></span>
+      </div>
+      <p class="walk-lead"><span class="en">Every uploaded video is stored on the computer with its details, so it is still
+          there after the app is closed.</span><span class="lo">ທຸກວິດີໂອທີ່ອັບໂຫຼດ ຖືກເກັບໄວ້ໃນຄອມພິວເຕີພ້ອມລາຍລະອຽດ
+          ແລະ ຍັງຢູ່ເຖິງວ່າຈະປິດແອັບ.</span></p>
+      <div class="walk">
+        <div class="walk-main">
+          <figure class="frame"><img class="lo" src="images/walk_lib_grid_lo.jpg"
+              alt="Video library: video cards with duration, date and Unit ID"><img class="en"
+              src="images/walk_lib_grid_en.jpg" alt="Video library: video cards with duration, date and Unit ID">
+          </figure>
+          <div class="behind"><b><span class="en">Behind the screen:</span><span class="lo">ເບື້ອງຫຼັງ:</span></b>
+            <span class="en"><span class="fn">cv2.VideoCapture</span> reads FPS, frame count and size; the
+              card picture is the frame at 1 s; details are saved in <span
+                class="fn">data/uploads/videos/videos.json</span>.</span><span class="lo"><span
+                class="fn">cv2.VideoCapture</span> ອ່ານ FPS, ຈຳນວນເຟຣມ ແລະ ຂະໜາດ; ຮູບໃນບັດແມ່ນເຟຣມທີ່ວິນາທີ
+              1; ລາຍລະອຽດບັນທຶກໄວ້ໃນ <span class="fn">data/uploads/videos/videos.json</span>.</span></div>
         </div>
-        <div class="lesson">
-          <figure class="frame"><img src="images/v_keypoints.jpg" alt="ORB keypoints"></figure>
-          <h3><span class="tag">10</span>ORB &amp; SIFT</h3>
-          <p class="what"><span class="en">ORB: binary, fast. SIFT: 128 numbers, robust.</span><span class="lo">ORB:
-              binary, ໄວ. SIFT: 128 ຕົວເລກ, ທົນທານ.</span></p>
-          <span class="formula">D = (G<sub>kσ</sub> − G<sub>σ</sub>) * I</span>
-          <p class="use"><b><span class="en">App:</span><span class="lo">ແອັບ:</span></b> <span class="en">keypoints,
-              count and time for both.</span><span class="lo">ຈຸດສຳຄັນ, ຈຳນວນ ແລະ ເວລາ ຂອງທັງສອງ.</span></p>
-        </div>
-        <div class="lesson">
-          <figure class="frame"><img src="images/v_harris.jpg" alt="Harris corners"></figure>
-          <h3><span class="tag">12</span><span class="en">Corners</span><span class="lo">ມຸມ</span></h3>
-          <p class="what"><span class="en">Harris: R is large where the window changes in all directions.</span><span
-              class="lo">Harris: R ສູງບ່ອນທີ່ໜ້າຕ່າງປ່ຽນທຸກທິດ.</span></p>
-          <span class="formula">R = det M − k (trace M)²</span>
-          <p class="use"><b><span class="en">App:</span><span class="lo">ແອັບ:</span></b> <span class="en">Harris and
-              Shi-Tomasi with sliders.</span><span class="lo">Harris ແລະ Shi-Tomasi ພ້ອມແຖບປັບຄ່າ.</span></p>
-        </div>
-        <div class="lesson">
-          <figure class="frame"><img src="images/lab_invariance.jpg" alt="Good matches vs rotation and scale"></figure>
-          <h3><span class="tag">13</span><span class="en">Invariance</span><span class="lo">ບໍ່ປ່ຽນແປງ</span></h3>
-          <p class="what"><span class="en">Good matches that survive rotation (left) and scale (right).</span><span
-              class="lo">ຄູ່ທີ່ດີທີ່ຍັງເຫຼືອ ເມື່ອໝຸນ (ຊ້າຍ) ແລະ ປ່ຽນຂະໜາດ (ຂວາ).</span></p>
-          <span class="formula"><span class="en">ORB vs SIFT, 0–180°, 0.5–2×</span><span class="lo">ORB ທຽບ SIFT,
-              0–180°, 0.5–2×</span></span>
-          <p class="use"><b><span class="en">App:</span><span class="lo">ແອັບ:</span></b> <span class="en">rotate /
-              scale sliders + chart.</span><span class="lo">ແຖບໝຸນ / ຂະໜາດ + ກຣາຟ.</span></p>
-        </div>
-        <div class="lesson">
-          <figure class="frame"><img src="images/lab_match_sift.jpg" alt="SIFT matches between two images"></figure>
-          <h3><span class="tag">14</span><span class="en">Matching</span><span class="lo">ການຈັບຄູ່</span></h3>
-          <p class="what"><span class="en">BFMatcher, 2 nearest; keep if d₁ is clearly smaller.</span><span
-              class="lo">BFMatcher, 2 ຕົວໃກ້ສຸດ; ເກັບຖ້າ d₁ ນ້ອຍກວ່າຊັດເຈນ.</span></p>
-          <span class="formula">d<sub>1</sub> &lt; 0.75 · d<sub>2</sub></span>
-          <p class="use"><b><span class="en">App:</span><span class="lo">ແອັບ:</span></b> <span class="en">ORB vs SIFT,
-              matches drawn between images.</span><span class="lo">ORB ທຽບ SIFT, ແຕ້ມເສັ້ນຈັບຄູ່ລະຫວ່າງຮູບ.</span></p>
+        <div class="walk-side">
+          <ol class="callouts">
+            <li><span class="dot">1</span><span class="en"><b>Add new videos</b>: MP4 or AVI.</span><span
+                class="lo"><b>ເພີ່ມວິດີໂອໃໝ່</b>: MP4 ຫຼື AVI.</span></li>
+            <li><span class="dot">2</span><span class="en">Find a video by name, file or Unit ID; filter by
+                unit.</span><span class="lo">ຊອກຫາວິດີໂອຕາມຊື່, ໄຟລ໌ ຫຼື ລະຫັດໜ່ວຍ; ກັ່ນຕອງຕາມໜ່ວຍ.</span></li>
+            <li><span class="dot">3</span><span class="en">Each card: picture, duration, recording date, Unit
+                ID.</span><span class="lo">ແຕ່ລະບັດ: ຮູບ, ໄລຍະເວລາ, ວັນທີບັນທຶກ, ລະຫັດໜ່ວຍ.</span></li>
+            <li><span class="dot">4</span><span class="en">⋮ = play, details / edit, search this video, add,
+                delete.</span><span class="lo">⋮ = ຫຼິ້ນ, ລາຍລະອຽດ / ແກ້ໄຂ, ຄົ້ນຫາໃນວິດີໂອນີ້, ເພີ່ມ, ລຶບ.</span></li>
+            <li><span class="dot">5</span><span class="en">Required details: name, date, Unit ID and the place on the
+                map (start time optional).</span><span class="lo">ລາຍລະອຽດທີ່ຈຳເປັນ: ຊື່, ວັນທີ, ລະຫັດໜ່ວຍ ແລະ
+                ສະຖານທີ່ເທິງແຜນທີ່ (ເວລາເລີ່ມ ບໍ່ບັງຄັບ).</span></li>
+          </ol>
+          <figure class="frame small"><span class="dot">5</span><img class="lo" src="images/walk_lib_add_lo.jpg"
+              alt="Add video form: name, date, Unit ID and a map"><img class="en" src="images/walk_lib_add_en.jpg"
+              alt="Add video form: name, date, Unit ID and a map"></figure>
         </div>
       </div>
-      <div class="foot"><span><span class="en">Not used for faces: face recognition is done by SFace.</span><span
-            class="lo">ບໍ່ໄດ້ໃຊ້ກັບໃບໜ້າ: ການຈຳແນກໃບໜ້າໃຊ້ SFace.</span></span><span class="num"></span></div>
+      <div class="foot"><span><span class="en">App walkthrough · screenshots of the real app</span><span
+            class="lo">ຂັ້ນຕອນການໃຊ້ແອັບ · ພາບໜ້າຈໍຈາກແອັບແທ້</span></span><span class="num"></span></div>
     </section>
 
-    <!-- ============================================================ 9. Video & face recognition -->
-    <section class="slide">
-      <div class="badges" data-topics="15,16" data-star="15,16" data-extra="2,5,6,11"></div>
-      <h2><span class="en">Video &amp; face recognition</span><span class="lo">ວິດີໂອ ແລະ ການຈຳແນກໃບໜ້າ</span></h2>
-      <div class="cols" style="grid-template-columns: 1.05fr 1fr; margin-top:26px; gap:36px">
-        <ol class="pipe">
-          <li><span class="tag">15</span>
-            <div><span class="en">Read every N-th frame with <span class="fn">cv2.VideoCapture</span>; time of a
-                frame:</span><span class="lo">ອ່ານທຸກໆ N ເຟຣມດ້ວຍ <span class="fn">cv2.VideoCapture</span>;
-                ເວລາຂອງເຟຣມ:</span><br><span class="formula">t = n / FPS</span></div>
-          </li>
-          <li><span class="tag">6</span>
-            <div><span class="en">Preprocess: resize, Gaussian denoise (6), CLAHE on Y of YCrCb (5, 11).</span><span
-                class="lo">ກຽມຮູບ: ຫຍໍ້, Gaussian (6), CLAHE ໃນ Y ຂອງ YCrCb (5, 11).</span></div>
-          </li>
-          <li><span class="tag">16</span>
-            <div><span class="en">YuNet finds faces; SFace aligns them and returns 128 numbers.</span><span
-                class="lo">YuNet ຊອກໃບໜ້າ; SFace ຈັດແນວ ແລະ ໃຫ້ 128 ຕົວເລກ.</span></div>
-          </li>
-          <li><span class="tag">16</span>
-            <div><span class="en">Compare with the target:</span><span class="lo">ປຽບທຽບກັບເປົ້າໝາຍ:</span><br>
-              <span class="formula">cos θ = <span class="frac"><span>a · b</span><span>‖a‖ ‖b‖</span></span>, &nbsp;
-                match % = clip(100 · cos θ, 0, 100)</span>
-            </div>
-          </li>
-          <li><span class="tag">%</span>
-            <div><span class="en">Adjustable match %:</span><span class="lo">% ຄວາມຄ້າຍຄືທີ່ປັບໄດ້:</span>
-              <div class="thr"><span class="chip ok"><span class="en">≥ 36% Accepted</span><span class="lo">≥ 36%
-                    ຍອມຮັບ</span></span><span class="chip rev"><span class="en">28–36% Needs review</span><span
-                    class="lo">28–36% ຕ້ອງກວດສອບ</span></span><span class="chip no"><span class="en">&lt; 28%
-                    Rejected</span><span class="lo">&lt; 28% ປະຕິເສດ</span></span></div>
-              <small style="font-size:17px;color:var(--muted)"><span class="en">A similarity score, not a probability.
-                  36% ≈ SFace threshold 0.363.</span><span class="lo">ເປັນຄະແນນຄວາມຄ້າຍຄື ບໍ່ແມ່ນຄວາມເປັນໄປໄດ້. 36% ≈
-                  ຄ່າເກນ 0.363 ຂອງ SFace.</span></small>
-            </div>
-          </li>
-        </ol>
-        <div style="display:grid; grid-template-rows: 1fr auto; gap:14px">
-          <figure class="frame" style="height:470px"><img src="images/ref_faces_lo.jpg"
-              alt="Reference face page with a numbered face box"></figure>
-          <figure class="frame" style="height:190px"><img src="images/res_histogram_en.jpg"
-              alt="Histogram of all match percentages with the two thresholds"></figure>
+    <!-- ============================================================ 8. Walkthrough 4: Person Search -->
+    <section class="slide walk-slide">
+      <h2><span class="en">Person search</span><span class="lo">ການຄົ້ນຫາບຸກຄົນ</span></h2>
+      <div class="walk-track">
+        <span class="done"><b>1</b><span class="en">Home</span><span class="lo">ໜ້າຫຼັກ</span></span>
+        <span class="done"><b>2</b><span class="en">Reference Face</span><span class="lo">ໃບໜ້າອ້າງອີງ</span></span>
+        <span class="done"><b>3</b><span class="en">Video library</span><span class="lo">ຄັງວິດີໂອ</span></span>
+        <span class="now"><b>4</b><span class="en">Person Search</span><span class="lo">ຄົ້ນຫາບຸກຄົນ</span></span>
+        <span><b>5</b><span class="en">Results</span><span class="lo">ຜົນຮັບ</span></span>
+      </div>
+      <p class="walk-lead"><span class="en">Three guided steps: choose the person, tick the videos, press Search.</span><span
+          class="lo">3 ຂັ້ນຕອນ: ເລືອກບຸກຄົນ, ໝາຍເລືອກວິດີໂອ, ກົດ ຄົ້ນຫາ.</span></p>
+      <div class="walk">
+        <div class="walk-main">
+          <figure class="frame"><img class="lo" src="images/walk_search_lo.jpg"
+              alt="Person Search: chosen person, ticked videos, search settings and Search button"><img class="en"
+              src="images/walk_search_en.jpg"
+              alt="Person Search: chosen person, ticked videos, search settings and Search button"></figure>
+          <div class="behind"><b><span class="en">Behind the screen, per frame:</span><span
+                class="lo">ເບື້ອງຫຼັງ, ແຕ່ລະເຟຣມ:</span></b> <span class="en">resize → (Gaussian, CLAHE) → YuNet
+              → SFace 128 numbers → cosine similarity × 100 = match %.</span><span class="lo">ຫຍໍ້ຂະໜາດ → (Gaussian,
+              CLAHE) → YuNet → SFace 128 ຕົວເລກ → cosine similarity × 100 = <span class="nw">% ຄວາມຄ້າຍຄື</span>.</span></div>
+        </div>
+        <div class="walk-side">
+          <ol class="callouts">
+            <li><span class="dot">1</span><span class="en">Progress: Person → Videos → Results.</span><span
+                class="lo">ຄວາມຄືບໜ້າ: ບຸກຄົນ → ວິດີໂອ → ຜົນຮັບ.</span></li>
+            <li><span class="dot">2</span><span class="en"><b>Who?</b> A registered person (or search by photo /
+                upload a photo). All reference photos are used – the best match counts.</span><span
+                class="lo"><b>ຊອກຫາໃຜ?</b> ບຸກຄົນທີ່ລົງທະບຽນແລ້ວ (ຫຼື ຄົ້ນຫາດ້ວຍຮູບ / ອັບໂຫຼດຮູບ). ໃຊ້ທຸກຮູບອ້າງອີງ –
+                ນັບຮູບທີ່ຄ້າຍທີ່ສຸດ.</span></li>
+            <li><span class="dot">3</span><span class="en"><b>Which videos?</b> Tick videos from the library: date,
+                Unit ID, duration, resolution, FPS.</span><span class="lo"><b>ວິດີໂອໃດ?</b> ໝາຍເລືອກວິດີໂອຈາກຄັງ:
+                ວັນທີ, ລະຫັດໜ່ວຍ, ໄລຍະເວລາ, <span class="nw">ຄວາມລະອຽດ</span>, FPS.</span></li>
+            <li><span class="dot">4</span><span class="en">Search settings: every N-th frame, minimum face size,
+                processing width, Gaussian, CLAHE on Y.</span><span class="lo">ການຕັ້ງຄ່າ: ອ່ານທຸກໆ N
+                ເຟຣມ, ຂະໜາດໃບໜ້າຕ່ຳສຸດ, ຄວາມກວ້າງ<span class="nw">ປະມວນຜົນ</span>, Gaussian, CLAHE ໃນ Y.</span></li>
+            <li><span class="dot">5</span><span class="en"><b>Search</b>: one progress bar per video; when it is done
+                the Dashboard opens by itself.</span><span class="lo"><b>ຄົ້ນຫາ</b>: ມີແຖບຄວາມຄືບໜ້າຕໍ່ວິດີໂອ;
+                ເມື່ອສຳເລັດ ແຜງສະຫຼຸບຜົນຈະເປີດເອງ.</span></li>
+          </ol>
+          <figure class="frame small"><span class="dot">5</span><img class="lo" src="images/walk_search_run_lo.jpg"
+              alt="Search running: progress bar of the first video"><img class="en"
+              src="images/walk_search_run_en.jpg" alt="Search running: progress bar of the first video"></figure>
         </div>
       </div>
-      <div class="foot"><span><span class="en">Earlier lessons in the pipeline: 2 grayscale · 5 CLAHE · 6 Gaussian · 11
-            YCrCb</span><span class="lo">ບົດຮຽນກ່ອນໜ້າໃນລະບົບ: 2 ສີເທົາ · 5 CLAHE · 6 Gaussian · 11
-            YCrCb</span></span><span class="num"></span></div>
+      <div class="foot"><span><span class="en">App walkthrough · screenshots of the real app</span><span
+            class="lo">ຂັ້ນຕອນການໃຊ້ແອັບ · ພາບໜ້າຈໍຈາກແອັບແທ້</span></span><span class="num"></span></div>
+    </section>
+
+    <!-- ============================================================ 9. Walkthrough 5: Results -->
+    <section class="slide walk-slide">
+      <h2><span class="en">Results</span><span class="lo">ຜົນໄດ້ຮັບ</span></h2>
+      <div class="walk-track">
+        <span class="done"><b>1</b><span class="en">Home</span><span class="lo">ໜ້າຫຼັກ</span></span>
+        <span class="done"><b>2</b><span class="en">Reference Face</span><span class="lo">ໃບໜ້າອ້າງອີງ</span></span>
+        <span class="done"><b>3</b><span class="en">Video library</span><span class="lo">ຄັງວິດີໂອ</span></span>
+        <span class="done"><b>4</b><span class="en">Person Search</span><span class="lo">ຄົ້ນຫາບຸກຄົນ</span></span>
+        <span class="now"><b>5</b><span class="en">Results</span><span class="lo">ຜົນຮັບ</span></span>
+      </div>
+      <p class="walk-lead"><span class="en">Every match of the last search, with the frame and the video at that moment –
+          ready to check and export.</span><span class="lo">ທຸກຜົນທີ່ພົບຈາກການຄົ້ນຫາຫຼ້າສຸດ ພ້ອມເຟຣມ ແລະ ວິດີໂອ
+          ໃນເວລານັ້ນ – ກວດສອບ ແລະ ສົ່ງອອກໄດ້.</span></p>
+      <div class="walk">
+        <div class="walk-main">
+          <figure class="frame"><img class="lo" src="images/walk_res_table_lo.jpg"
+              alt="Results page: last search, tabs, filters and the table of matches"><img class="en"
+              src="images/walk_res_table_en.jpg"
+              alt="Results page: last search, tabs, filters and the table of matches"></figure>
+        </div>
+        <div class="walk-side">
+          <ol class="callouts">
+            <li><span class="dot">1</span><span class="en">Last search: who, when, how many videos; Accepted / Needs
+                review.</span><span class="lo">ການຄົ້ນຫາຫຼ້າສຸດ: ຊອກຫາໃຜ, ເວລາໃດ, ຈັກວິດີໂອ; ຍອມຮັບ /
+                <span class="nw">ຕ້ອງກວດສອບ</span>.</span></li>
+            <li><span class="dot">2</span><span class="en">Tabs: matches · settings · appearances · export
+                (CSV).</span><span class="lo">ແຖບ: ຜົນທີ່ກົງກັນ · ການຕັ້ງຄ່າ · ການປາກົດຕົວ · ສົ່ງອອກ (CSV).</span>
+            </li>
+            <li><span class="dot">3</span><span class="en">Filter by video and status; sort by match %.</span><span
+                class="lo">ກັ່ນຕອງຕາມວິດີໂອ ແລະ ສະຖານະ; ລຽງຕາມ % ຄວາມຄ້າຍຄື.</span></li>
+            <li><span class="dot">4</span><span class="en">Table: snapshot, time, frame, match %, status, review ✓ /
+                ✗.</span><span class="lo">ຕາຕະລາງ: ພາບຖ່າຍ, ເວລາ, ເຟຣມ, % ຄວາມຄ້າຍຄື, ສະຖານະ, ກວດສອບ ✓ /
+                ✗.</span></li>
+            <li><span class="dot">5</span><span class="en">Click a row: full frame with the face box and %, and the
+                video from that time.</span><span class="lo">ກົດແຖວ: ເຟຣມເຕັມ ພ້ອມກອບໃບໜ້າ ແລະ %, ແລະ ວິດີໂອ
+                ຈາກເວລານັ້ນ.</span></li>
+            <li><span class="dot">6</span><span class="en">The reference photo that matched.</span><span
+                class="lo">ຮູບອ້າງອີງທີ່ກົງກັນ.</span></li>
+          </ol>
+          <figure class="frame small"><img class="lo" src="images/walk_res_detail_lo.jpg"
+              alt="Selected match: frame with face box and 61%, video from that time, matched reference photo"><img
+              class="en" src="images/walk_res_detail_en.jpg"
+              alt="Selected match: frame with face box and 61%, video from that time, matched reference photo">
+          </figure>
+          <div class="behind"><b><span class="en">Status:</span><span class="lo">ສະຖານະ:</span></b> <span
+              class="en">≥ 36% accepted, 28–36% needs review. Moving the sliders filters again – no new
+              search.</span><span class="lo">≥ 36% ຍອມຮັບ, 28–36% <span class="nw">ຕ້ອງກວດສອບ</span>. ເລື່ອນແຖບປັບ ກໍກັ່ນຕອງໃໝ່ທັນທີ –
+              ບໍ່ຕ້ອງຄົ້ນຫາໃໝ່.</span></div>
+        </div>
+      </div>
+      <div class="foot"><span><span class="en">App walkthrough · screenshots of the real app</span><span
+            class="lo">ຂັ້ນຕອນການໃຊ້ແອັບ · ພາບໜ້າຈໍຈາກແອັບແທ້</span></span><span class="num"></span></div>
     </section>
 
     <!-- ============================================================ 10. Demo & results -->
     <section class="slide">
-      <div class="badges" data-topics="15,16" data-star="15,16"></div>
       <h2><span class="en">Demo &amp; results</span><span class="lo">ສາທິດ ແລະ ຜົນຮັບ</span></h2>
       <div class="cols" style="grid-template-columns: 1fr 1fr 0.95fr; gap:26px; margin-top:26px">
         <figure>
@@ -487,7 +505,6 @@
 
     <!-- ============================================================ 11. Limitations & future work -->
     <section class="slide">
-      <div class="badges"></div>
       <h2><span class="en">Limitations &amp; future work</span><span class="lo">ຂໍ້ຈຳກັດ ແລະ ວຽກໃນອະນາຄົດ</span></h2>
       <div class="cols cols-3" style="margin-top:40px">
         <div>
@@ -535,7 +552,6 @@
 
     <!-- ============================================================ 12. Conclusion & Q&A -->
     <section class="slide">
-      <div class="badges" data-range="1"></div>
       <h2><span class="en">Conclusion</span><span class="lo">ສະຫຼຸບ</span></h2>
       <ul class="list" style="margin-top:36px; max-width:1060px">
         <li><span class="en">A working, local face search over many videos, in Lao and English.</span><span
@@ -548,7 +564,6 @@
             class="lo"><b>ສິ່ງທີ່ໄດ້ຮຽນຮູ້:</b> ແຕ່ລະບົດຮຽນຂອງວິຊາແມ່ນສ່ວນປະກອບ – ສີເທົາ, ຮິສໂຕແກຣມ, ການກັ່ນຕອງ ແລະ
             ແບບຈຳລອງສີ ຊ່ວຍການກວດຫາ ແລະ ຈຳແນກໃນວິດີໂອໂດຍກົງ.</span></li>
       </ul>
-      <div class="allbadges"></div>
       <div class="qa"><span class="en">Thank you<br>Questions?</span><span class="lo">ຂອບໃຈ<br>ມີຄຳຖາມບໍ?</span></div>
       <div class="foot"><span>Multi-Video Face Search</span><span class="num"></span></div>
     </section>
@@ -558,10 +573,12 @@
   <div class="controls" aria-label="Slide controls">
     <button type="button" data-act="prev" aria-label="Previous slide">◀</button>
     <button type="button" data-act="next" aria-label="Next slide">▶</button>
+    <button type="button" data-act="grid" aria-label="All slides (G)">▦ <span class="en">All slides</span><span
+        class="lo">ສະໄລ້ທັງໝົດ</span></button>
     <button type="button" data-act="lang" aria-label="Switch language (L)">ລາວ / EN</button>
     <button type="button" data-act="full" aria-label="Fullscreen (F)">⛶</button>
   </div>
-  <script src="script.js"></script>
+  <script src="script.js?v=2"></script>
 </body>
 
 </html>
