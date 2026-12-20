@@ -16,7 +16,7 @@ from i18n import t
 from ui import common as ui
 from ui import tiles
 from ui.evidence import show_evidence
-from ui.person import person_facts
+from ui.person import export_columns, export_file_name, person_facts, searched_face, with_person_columns
 from ui.tracking import tracking_section
 
 ui.require_shell("pages/dashboard.py")  # run inside app.py (language, sidebar, state)
@@ -206,8 +206,10 @@ def videos_tab() -> None:
     st.dataframe(table, hide_index=True, width="stretch",
                  column_config={t("col.best"): st.column_config.NumberColumn(format="%.1f%%")})
     b1, b2 = st.columns([1, 3], vertical_alignment="center")
-    b1.download_button(t("dash.export"), data=storage.to_csv_bytes(table), file_name="face_search_dashboard.csv",
-                       mime="text/csv", icon=":material/download:")
+    face = searched_face(who, reg.load_faces())     # every row starts with the searched person (Reference Face)
+    b1.download_button(t("dash.export"), data=storage.to_csv_bytes(with_person_columns(table, export_columns(face))),
+                       file_name=export_file_name("face_search_dashboard", (face or {}).get("face_id", "")),
+                       mime="text/csv", icon=":material/download:", help=t("dash.export_help"))
     b2.page_link("pages/results.py", label=t("dash.go_results"), icon=":material/table_chart:")
 
 

@@ -9,11 +9,13 @@ import numpy as np
 import pandas as pd
 import streamlit as st
 
+from core import face_registry as reg
 from core import faces as fc
 from core import storage
 from core import video_search as vs
 from i18n import t
 from ui import common as ui
+from ui import person
 from ui.evidence import show_evidence
 from ui.videos import video_player
 
@@ -236,7 +238,11 @@ def data_tab() -> None:
                 t("col.review"): [review_label.get(str(r), "") for r in view["review"]],
                 t("col.snapshot"): view["snapshot"],
             })
-            st.download_button(t("res.export"), data=storage.to_csv_bytes(export), file_name="face_search_results.csv",
+            # every row starts with the searched person as registered in Reference Face
+            face = person.searched_face(summary.get("target") or {}, reg.load_faces())
+            export = person.with_person_columns(export, person.export_columns(face))
+            st.download_button(t("res.export"), data=storage.to_csv_bytes(export),
+                               file_name=person.export_file_name("face_search_results", (face or {}).get("face_id", "")),
                                mime="text/csv", icon=":material/download:")
     with right.container(border=True, key="res_delete"):
         st.markdown(f"##### :material/delete_forever: {t('res.delete_all')}")

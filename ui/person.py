@@ -7,10 +7,12 @@ from __future__ import annotations
 
 from datetime import date
 
+import pandas as pd
 import streamlit as st
 
 from core import dhis2
 from core import face_registry as reg
+from core import storage
 from i18n import current_lang, t
 from ui import tiles
 from ui.map_picker import map_markers
@@ -227,3 +229,56 @@ def person_facts(face: dict) -> list[tuple[str, str]]:
         (t("ref.f.photos"), str(photos) if photos else ""),
     ]
     return [(k, tiles.esc(v)) for k, v in rows if v]
+
+
+# ---------------------------------------------------------------- CSV export: who was searched, on every row
+def searched_face(target: dict, faces: dict[str, dict]) -> dict | None:
+    """The Reference Face record of the person a search was for (current values from the registry).
+
+    target = summary["target"] saved with the search. Person deleted since -> {face_id, name} as the search
+    saved them; the search used an unregistered photo -> None.
+    """
+    face_id = str((target or {}).get("face_id") or "")
+    if not face_id:
+        return None
+    return faces.get(face_id) or {"face_id": face_id, "name": target.get("name", "")}
+
+
+def export_columns(face: dict | None) -> dict[str, str]:
+    """{column title: plain text} of a registered person for a CSV export, in the current language.
+
+    Every column is always there ('' when unknown, all '' for an unregistered photo), so files of
+    different searches have the same columns.
+    """
+    d = reg.person_details(face or {})
+    index = address_index()
+    born = ""
+    try:
+        born = date.fromisoformat(d["birth_date"]).strftime("%d/%m/%Y") if d["birth_date"] else ""
+    except ValueError:
+        pass
+    cols = {
+        t("ref.face_id"): str((face or {}).get("face_id") or ""),
+        t("ref.person_name"): str((face or {}).get("name") or ""),
+        t("ref.first_name"): d["first_name"], t("ref.last_name"): d["last_name"],
+        t("ref.birth_date"): born,
+        t("ref.gender"): t(f"ref.gender.{d['gender']}") if d["gender"] in GENDERS else "",
+        t("ref.nationality"): d["nationality"],
+    }
+    for level in LEVELS:
+        u = index.get(d[f"{level}_id"])
+        cols[t(f"ref.{level}")] = unit_name(u) if u else d[level]
+    return cols
+
+
+def with_person_columns(table: pd.DataFrame, cols: dict[str, str]) -> pd.DataFrame:
+    """A copy of `table` with the person's columns first, the same values on every row."""
+    out = table.copy()
+    for i, (name, value) in enumerate(cols.items()):
+        out.insert(i, name, [value] * len(out))
+    return out
+
+
+def export_file_name(stem: str, face_id: str) -> str:
+    """'face_search_results_F-0003.csv' ('face_search_results.csv' for an unregistered photo)."""
+    return f"{stem}_{storage.safe_filename(face_id)}.csv" if face_id else f"{stem}.csv"
